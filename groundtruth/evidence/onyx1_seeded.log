@@ -294,3 +294,57 @@ HEIGHT:     0
 EVENTS:     []
 INFO:       suggested gas-wanted (gas used + 5%): 0
 TX HASH:    
+
+1) Replenishing w3 (g18s62wwmet5snxkxglqjxsnyxcsg759a5z8naew) with 4000000ugnot...
+
+OK!
+GAS WANTED: 2000000
+GAS USED:   934572
+HEIGHT:     1882384
+EVENTS:     [{"from":"g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76","to":"g18s62wwmet5snxkxglqjxsnyxcsg759a5z8naew","coins":[{"denom":"ugnot","amount":4000000}]}]
+INFO:       
+TX HASH:    SV0FqjB+slB0Ij6JZFk0I3T4wmEwCU3qhJwjd+wUBj4=
+2) w3 submits reading then conflicting reading at h=1882384...
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   9547045
+HEIGHT:     1882386
+STORAGE DELTA:  3992 bytes
+STORAGE FEE:    399200ugnot
+TOTAL TX COST:  1399200ugnot
+EVENTS:     [{"bytes_delta":3992,"fee_delta":{"denom":"ugnot","amount":399200},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    p3SEoYoLtE1jBv3T6O79/6d4wHtUQbtNSYgL6AEBjSo=
+("CONFLICT_RECORDED: ready for dispute" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7189517
+HEIGHT:     1882387
+STORAGE DELTA:  3301 bytes
+STORAGE FEE:    330100ugnot
+TOTAL TX COST:  1330100ugnot
+EVENTS:     [{"bytes_delta":3301,"fee_delta":{"denom":"ugnot","amount":330100},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    d7De3w5mhSrAwO/OzW8+TEdD3lzelqCKOq7Y0kdPMEA=
+3) deployer calls coordinate-only DisputeEquivocation...
+("SLASHED: equivocation proven" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7182752
+HEIGHT:     1882388
+STORAGE DELTA:  24 bytes
+STORAGE FEE:    2400ugnot
+TOTAL TX COST:  1002400ugnot
+EVENTS:     [{"from":"g1lp3jyt43vt42nvnrp9w6fmzkp5nynv53ht77kn","to":"g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76","coins":[{"denom":"ugnot","amount":200000}]},{"bytes_delta":24,"fee_delta":{"denom":"ugnot","amount":2400},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    6aUE6eigg+C/0ZPzoMHMUtqZrvv+/8Nurd+0CMBGUvo=
+4) Final Render:
+height: 0
+data: ("# Groundtruth — Attested Real-World Measurements\n\nBlock height: `1882388` | Registered sensors: `1`\n\n| Sensor | Metric | Unit | Last Height | Witnesses |\n|---|---|---|---|---|\n| `cold-insulin-01` | temp_c | mC | 1882384 | 3 |\n\n## Witness Status — `cold-insulin-01`\n\n- `g1hnyv8mh77227ltvrpr35m9nwdx563ycfx66fra` — **ACTIVE** | Stake: `1000000 ugnot` | Accepted: `4` | Conflicts: `0`\n- `g1rzcurz98yuacrwty032dlkpadcrjkgug4z3242` — **ACTIVE** | Stake: `1000000 ugnot` | Accepted: `4` | Conflicts: `0`\n- `g18s62wwmet5snxkxglqjxsnyxcsg759a5z8naew` — **SLASHED** | Stake: `0 ugnot` | Accepted: `5` | Conflicts: `1`\n\n## Recent Attested Series\n\n_No active witness-quorum readings in recent window._\n" string)
