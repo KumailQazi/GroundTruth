@@ -14,6 +14,13 @@ Built for the **Gnome Tavern Hackathon** on `gnolang/gno` `v1.8.1` (`296f29ac3a7
 
 ---
 
+## Demo Video (2-Minute Narrated Walkthrough)
+
+* **Watch / Download:** [groundtruth/evidence/groundtruth_demo.mp4](groundtruth/evidence/groundtruth_demo.mp4) (`1m 56s`, 1080p narrated walkthrough covering 3-witness median, anti-framing `DisputeEquivocation`, 20% slash bounty, and `ColdChain` `PAID_SELLER` / `REFUNDED_BUYER` balance deltas)
+* **Video Script:** [groundtruth/DEMO_SCRIPT.md](groundtruth/DEMO_SCRIPT.md)
+
+---
+
 ## Live `gnoweb` Evidence
 
 | Feed & Slashed Witness | Temperature Series (`sensor/cold-insulin-02`) | ColdChain Settlements |
