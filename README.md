@@ -1,0 +1,54 @@
+# Groundtruth
+
+**Attested real-world measurements on Gno.land (`onyx-1`) — and a cold-chain shipment escrow that refunds itself when the temperature proof says it spoiled.**
+
+Built for the **Gnome Tavern Hackathon** on `gnolang/gno` `v1.8.1` (`296f29ac3a70e2110bdc84c0975aa43625b31132`).
+
+---
+
+## Live `onyx-1` Deployment
+
+* **Pure Package (`p/attest`):** `gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest` ([TX `wcilqPKp...`](https://onyx.testnets.gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest), height `1879760`)
+* **Feed Realm (`r/groundtruth`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth) (height `1879764`)
+* **Escrow Realm (`r/coldchain`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain) (height `1879769`)
+
+---
+
+## Live `gnoweb` Evidence
+
+| Feed & Slashed Witness | Temperature Series (`sensor/cold-insulin-02`) | ColdChain Settlements |
+|---|---|---|
+| ![Groundtruth Feed](groundtruth/evidence/groundtruth_uc_gnoweb.png) | ![Temperature Series](groundtruth/evidence/groundtruth_chart_gnoweb.png) | ![ColdChain Escrow](groundtruth/evidence/coldchain_uc_gnoweb.png) |
+
+---
+
+## Architecture
+
+```text
+groundtruth/
+├── p/attest/                  Pure package: length-prefixed Slot keys, SHA-256 Digest(),
+│                              MedianInt64 (<=31, no floats), BatchRoot (<=32), ValidHeight
+├── r/groundtruth/             Multi-witness feed realm: owner-gated RegisterWitness,
+│                              conflict storage, coordinate-only DisputeEquivocation, Render()
+├── r/coldchain/               Parametric escrow: OpenShipment, permissionless CEI Settle()
+│                              verifying FeedSnapshot (identity, quorum, digest, finalized state)
+├── scripts/sim_demo.sh        gnokey demo & simulator script
+├── skills/groundtruth/        skills.sh / gnomcp agent skill
+└── evidence/                  L0-L5 test logs, balance deltas, and gnoweb screenshots
+```
+
+## Quickstart
+
+```bash
+cd groundtruth
+make lint
+make test
+```
+
+## Documentation & Proof
+
+* **Full Project README:** [groundtruth/README.md](groundtruth/README.md)
+* **FAQ & Business Use Cases (Tiers 1–5):** [groundtruth/FAQ_AND_USE_CASES.md](groundtruth/FAQ_AND_USE_CASES.md)
+* **Security & Business Plan:** [groundtruth/SECURITY_AND_BUSINESS_PLAN.md](groundtruth/SECURITY_AND_BUSINESS_PLAN.md)
+* **Verification Evidence:** [groundtruth/EVIDENCE.md](groundtruth/EVIDENCE.md) | [E2E Phases Report](groundtruth/evidence/E2E_PHASES_REPORT.md) | [Test Results](groundtruth/evidence/test_results.txt)
+* **Demo Script & Checklist:** [groundtruth/DEMO_SCRIPT.md](groundtruth/DEMO_SCRIPT.md) | [groundtruth/SUBMISSION_CHECKLIST.md](groundtruth/SUBMISSION_CHECKLIST.md)
