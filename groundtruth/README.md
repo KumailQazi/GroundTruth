@@ -47,11 +47,10 @@ excursions := attest.CountExcursions([]int64{med}, 2000, 8000)
 
 ## Threat Model ("What This Does Not Trust")
 
-* **Single lying witness address:** Rejected by per-height witness median (`Aggregate` requires `MinWitnesses` quorum; with 3 staked witness addresses, 1 outlier cannot move the median). Note: Groundtruth makes witness-submitted readings tamper-evident and economically accountable; operational independence of the 3 keys/devices is an off-chain assumption.
+* **Owner-funded stake for registered witness addresses:** `RegisterWitness` is gated to the sensor's `Owner`, who bonds `1_000_000 ugnot` per address. Operational independence of keys/devices is an off-chain assumption.
+* **Single lying witness address:** Rejected by per-height witness median (`Aggregate` requires `MinWitnesses` quorum; with 3 staked witness addresses, 1 outlier cannot move the median). Groundtruth makes witness-submitted readings tamper-evident and economically accountable.
 * **Equivocating witness:** Caught via keyed AVL lookup (`O(log n)`) on `(sensorID, witnessAddr, height)`; a second conflicting digest stores the conflict pair (never overwrites) and coordinate-only `DisputeEquivocation` slashes the witness's bonded `ugnot` without framing risk.
-* **Sybil witness flooding:** `RegisterWitness` is gated to the sensor's `Owner` (inherent limitation: a sensor owner who registers only their own keys controls that feed).
-* **Replay attacks:** Identical `(ValueMilli, Nonce)` resubmissions in the same slot are treated as idempotent retries, not equivocation.
-* **Partial feed loss & unresolved conflicts (fail-closed):** `coldchain.Settle` requires **>= 50% of window blocks** (`samples * 2 >= windowBlocks`, `MaxShipmentWindow = 64`), intact witness quorum, and **zero unresolved equivocation conflicts**; otherwise it refunds the buyer without locking escrow.
+* **Partial feed loss & unresolved conflicts (fail-closed):** `coldchain.Settle` requires **>= 50% of window blocks** (`samples * 2 >= windowBlocks`, `MaxShipmentWindow = 64`), intact witness quorum, and **zero unresolved equivocation conflicts**. Tradeoff: brief gaps under 50% are tolerated while >50% outage, zero samples, or any unresolved conflict refunds the buyer without locking escrow.
 * **Floating-point non-determinism:** All values are `int64` milli-units (`mC`), and `MedianInt64` uses lower-middle for even counts.
 * **Unbounded gas/storage:** Witness counts are capped at `31`, Merkle batch commitments (`SubmitBatch`) at `32`, `Aggregate` windows at `256` blocks, `coldchain` shipment windows at `64` blocks, `Render` at `20` rows, and `MaxHeightDrift` at `64` blocks (~4 minutes at `onyx-1`'s measured ~16 blocks/min rate).
 * **Immutable feed history (G1):** There is intentionally no `DeleteSensor` or reading-overwrite entrypoint—evidence cannot be erased after submission.
@@ -68,13 +67,13 @@ See [FAQ_AND_USE_CASES.md](FAQ_AND_USE_CASES.md) for the full judge/product FAQ 
 
 ## Validation & Known Limitations
 
-* **Local `gnodev` E2E (`chain-id: dev`):** Validated unit/realm suites (`make test`) and end-to-end transaction flows with real `ugnot` balance deltas (`+5000000ugnot` seller payout, `+5000000ugnot` buyer excursion & no-data refunds, `+98000ugnot` net disputer bounty). See [E2E_PHASES_REPORT.md](evidence/E2E_PHASES_REPORT.md), [e2e_phases_0_to_5.log](evidence/e2e_phases_0_to_5.log), and [tight_checks_1_2_3.log](evidence/tight_checks_1_2_3.log).
-* **`onyx-1` Testnet Checks:** Verified live package deployment (`p/attest`, `r/groundtruth`, `r/coldchain`), `Render("")` via `vm/qeval`, and block rate (~16 blocks/min). See [onyx1_deployment.log](evidence/onyx1_deployment.log).
+* **`onyx-1` Testnet Validation:** Verified live `/v1` deployment, `Render("")`, `PAID_SELLER` (`4wqRo6ei...`), `REFUNDED_BUYER` (`v4ZYx2/c...`), and coordinate-only `DisputeEquivocation` slash + `200000ugnot` bounty (`6aUE6eig...`). See [onyx1_deployment.log](evidence/onyx1_deployment.log) and [onyx1_seeded.log](evidence/onyx1_seeded.log).
+* **Local `gnodev` E2E (`chain-id: dev`):** Validated unit/realm suites (`make test`) and full anti-framing / balance-delta flows. See [E2E_PHASES_REPORT.md](evidence/E2E_PHASES_REPORT.md), [e2e_phases_0_to_5.log](evidence/e2e_phases_0_to_5.log), and [tight_checks_1_2_3.log](evidence/tight_checks_1_2_3.log).
 
 **Known limitations:**
-* Banker transfers (`banker.BankerTypeRealmSend`) are active and verified on `gnodev` for seller payouts, buyer refunds, and direct 20% disputer bounties.
+* Banker transfers (`banker.BankerTypeRealmSend`) are active and verified on both `onyx-1` and `gnodev` for seller payouts, buyer refunds, and direct 20% disputer bounties.
 * `SubmitBatch` stores a Merkle root commitment for off-chain auditability; `Aggregate` reads individual `SubmitReading` entries.
-* The hardware gateway is simulated via [scripts/sim_demo.sh](scripts/sim_demo.sh); physical ESP32/SHT31 integration is post-hackathon.
+* Witness submissions are simulated via [scripts/seed_onyx_v1.sh](scripts/seed_onyx_v1.sh) (`onyx-1`) and [scripts/sim_demo.sh](scripts/sim_demo.sh) (`gnodev`); physical ESP32/SHT31 hardware integration is post-hackathon.
 * `Render()` uses a fenced Unicode series chart rather than raw `<svg>` because `gnoweb v1.8.1` sanitizes inline `<svg>` tags.
 
 ## Local Testing

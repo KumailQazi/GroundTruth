@@ -55,6 +55,7 @@ make test
 ## Documentation & Proof
 
 * **License:** [MIT](LICENSE)
+* **Live `onyx-1` Evidence Log:** [groundtruth/evidence/onyx1_seeded.log](groundtruth/evidence/onyx1_seeded.log) (`PAID_SELLER` TX `4wqRo6ei...`, `REFUNDED_BUYER` TX `v4ZYx2/c...`, `SLASHED` + `200000ugnot` bounty TX `6aUE6eig...`)
 * **Full Project README:** [groundtruth/README.md](groundtruth/README.md)
 * **FAQ & Business Use Cases (Tiers 1–5):** [groundtruth/FAQ_AND_USE_CASES.md](groundtruth/FAQ_AND_USE_CASES.md)
 * **Security & Business Plan:** [groundtruth/SECURITY_AND_BUSINESS_PLAN.md](groundtruth/SECURITY_AND_BUSINESS_PLAN.md)

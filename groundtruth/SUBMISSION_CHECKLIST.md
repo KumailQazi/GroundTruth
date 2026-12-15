@@ -3,7 +3,7 @@
 ## 1. Short Project Description (<= 280 Characters)
 
 > **Copy-paste for DoraHacks tagline / summary (244 chars):**  
-> Groundtruth: multi-witness attested physical measurements on Gno.land. Features O(1) anti-framing equivocation slashing, overflow-free int64 median aggregation, and ColdChain—a permissionless parametric escrow that auto-refunds spoiled shipments.
+> Groundtruth: multi-witness attested physical measurements on Gno.land. Features keyed AVL lookup (O(log n)) anti-framing equivocation slashing, overflow-free int64 median aggregation, and ColdChain—a permissionless parametric escrow that auto-refunds spoiled shipments.
 
 *(Character count: 244 / 280. Zero "Gno" prefix in project names.)*
 
@@ -27,7 +27,7 @@
 | Criterion | Code Evidence in `groundtruth/` | Status |
 |---|---|---|
 | Pure, reusable package (`p/attest`) | `p/attest/attest.gno`: zero state, zero floats, `int64` milli-units, `Slot.Key()` length-prefixed encoding, SHA-256 `Reading.Digest()`, `BatchRoot()` (`<=32`), `MedianInt64()` (`<=31`) | [x] |
-| O(1) anti-framing equivocation slashing | `r/groundtruth/groundtruth.gno`: `SubmitReading` records `Conflict{First, Second}` on `attest.IsEquivocation`; `DisputeEquivocation(sensorID, witnessAddr, height)` accepts **only coordinates** (no user-supplied payloads) and pays `SlashBountyBps = 2000` (20%) via `banker.BankerTypeRealmSend` | [x] |
+| keyed AVL lookup (O(log n)) anti-framing equivocation slashing | `r/groundtruth/groundtruth.gno`: `SubmitReading` records `Conflict{First, Second}` on `attest.IsEquivocation`; `DisputeEquivocation(sensorID, witnessAddr, height)` accepts **only coordinates** (no user-supplied payloads) and pays `SlashBountyBps = 2000` (20%) via `banker.BankerTypeRealmSend` | [x] |
 | Replay & Sybil protection | Identical `(ValueMilli, Nonce)` in same slot returns `"OK: idempotent replay"`; `RegisterWitness` restricts admission to `s.Owner` (`cur.Previous().Address() == s.Owner`) with `MinWitnessStakeUgnot = 1_000_000` | [x] |
 | Bounded gas/storage & CEI safety | `MaxWitnesses = 31`, `MaxBatchSize = 32`, `MaxHeightWindow = 256`, `MaxHeightDrift = 64`; `ColdChain.Settle()` updates `s.Settled`, `s.RefundedBuyer` before `banker_.SendCoins()` and enforces fail-closed `samples*2 < windowBlocks` coverage | [x] |
 
@@ -65,7 +65,7 @@ We just shipped **Groundtruth** + **ColdChain** on Gno.land (`onyx-1`, `gno v1.8
 
 **What makes it tick:**
 - **3-Witness `int64` Median (`p/attest`):** Zero floats, overflow-free, rejects single-gateway outliers (`<= 31` witnesses).
-- **Anti-Framing `DisputeEquivocation`:** O(1) slot-keyed conflict detection. Disputers pass *only coordinates* `(sensor, witness, height)`—no forged payloads—and earn a **20% bounty** from the slashed witness's `ugnot` stake.
+- **Anti-Framing `DisputeEquivocation`:** keyed AVL lookup (O(log n)) slot-keyed conflict detection. Disputers pass *only coordinates* `(sensor, witness, height)`—no forged payloads—and earn a **20% bounty** from the slashed witness's `ugnot` stake.
 - **Permissionless `ColdChain.Settle()`:** Anyone can trigger settlement after `EndHeight`; fail-closed 50% quorum coverage + CEI `banker` payout/refund.
 - **Live `gnoweb` SVG:** Inline SVG time-series + witness status rendered directly from realm state.
 
