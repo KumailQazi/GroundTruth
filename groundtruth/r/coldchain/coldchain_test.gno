@@ -8,7 +8,7 @@ import (
 
 	"gno.land/p/nt/testutils/v0"
 	"gno.land/p/nt/uassert/v0"
-	"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth"
+	"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"
 )
 
 var (
@@ -22,8 +22,8 @@ var (
 )
 
 func TestColdChainL2Matrix(cur realm, t *testing.T) {
-	gtAddr := chain.PackageAddress("gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth")
-	ccAddr := chain.PackageAddress("gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain")
+	gtAddr := chain.PackageAddress("gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1")
+	ccAddr := chain.PackageAddress("gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1")
 
 	// Register sensor (minWitnesses=3) & 3 witnesses on Groundtruth.
 	testing.SetRealm(testing.NewUserRealm(operator))

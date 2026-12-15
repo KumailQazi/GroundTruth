@@ -10,7 +10,7 @@ import (
 
 	"gno.land/p/nt/avl/v0"
 	"gno.land/p/nt/ufmt/v0"
-	"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth"
+	"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"
 )
 
 // MaxShipmentWindow caps shipment windows to keep Settle() gas bounded on onyx-1.

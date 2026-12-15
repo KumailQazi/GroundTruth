@@ -43,7 +43,7 @@ func TestMultiWitnessMedianAndL2Matrix(cur realm, t *testing.T) {
 
 	stake := chain.NewCoins(chain.NewCoin("ugnot", MinWitnessStakeUgnot))
 	lowStake := chain.NewCoins(chain.NewCoin("ugnot", MinWitnessStakeUgnot-1))
-	realmAddr := chain.PackageAddress("gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth")
+	realmAddr := chain.PackageAddress("gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1")
 	testing.IssueCoins(realmAddr, chain.NewCoins(chain.NewCoin("ugnot", MinWitnessStakeUgnot*3)))
 
 	// L2 #3: witness below MinWitnessStakeUgnot aborts.
