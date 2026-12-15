@@ -1,0 +1,296 @@
+
+Funding demo witness keys from deployer (6000000ugnot each)...
+
+OK!
+GAS WANTED: 2000000
+GAS USED:   1238051
+HEIGHT:     1882149
+EVENTS:     [{"from":"g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76","to":"g1hnyv8mh77227ltvrpr35m9nwdx563ycfx66fra","coins":[{"denom":"ugnot","amount":6000000}]}]
+INFO:       
+TX HASH:    WqbkBdvrWe3Z4cXeQiZQSA68OJiw6lmcfv7EzDaIy4E=
+
+OK!
+GAS WANTED: 2000000
+GAS USED:   1238051
+HEIGHT:     1882150
+EVENTS:     [{"from":"g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76","to":"g1rzcurz98yuacrwty032dlkpadcrjkgug4z3242","coins":[{"denom":"ugnot","amount":6000000}]}]
+INFO:       
+TX HASH:    9oDcQrRWFu5vJNWd/6IdRNcVRosQz2EgtifSXfLgYE0=
+
+OK!
+GAS WANTED: 2000000
+GAS USED:   1238051
+HEIGHT:     1882151
+EVENTS:     [{"from":"g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76","to":"g18s62wwmet5snxkxglqjxsnyxcsg759a5z8naew","coins":[{"denom":"ugnot","amount":6000000}]}]
+INFO:       
+TX HASH:    7ZmPApaoBW4cP2Ex+GL4Psm5iVTiDQrtFy8QyXtCgD4=
+1) RegisterSensor cold-insulin-01 + 3 witnesses...
+
+
+
+OK!
+GAS WANTED: 60000000
+GAS USED:   4540083
+HEIGHT:     1882152
+STORAGE DELTA:  3974 bytes
+STORAGE FEE:    397400ugnot
+TOTAL TX COST:  1397400ugnot
+EVENTS:     [{"bytes_delta":3974,"fee_delta":{"denom":"ugnot","amount":397400},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    vNTDVSeDSPQR1u6X3Ygi1VJiNpdiFIDXhTDkZdj2cwI=
+
+
+
+OK!
+GAS WANTED: 60000000
+GAS USED:   5981014
+HEIGHT:     1882153
+STORAGE DELTA:  2342 bytes
+STORAGE FEE:    234200ugnot
+TOTAL TX COST:  1234200ugnot
+EVENTS:     [{"from":"g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76","to":"g1lp3jyt43vt42nvnrp9w6fmzkp5nynv53ht77kn","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":2342,"fee_delta":{"denom":"ugnot","amount":234200},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    ih0VWpsg9zS5EQ2iaMLMsi1AJ4Rogjj0fR/4nWPNLEg=
+
+
+
+OK!
+GAS WANTED: 60000000
+GAS USED:   5926716
+HEIGHT:     1882154
+STORAGE DELTA:  3349 bytes
+STORAGE FEE:    334900ugnot
+TOTAL TX COST:  1334900ugnot
+EVENTS:     [{"from":"g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76","to":"g1lp3jyt43vt42nvnrp9w6fmzkp5nynv53ht77kn","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":3349,"fee_delta":{"denom":"ugnot","amount":334900},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    RejCBKrLAtXt1UghOsW4znnuLp9YKxGyHpEuW8NgTwI=
+
+
+
+OK!
+GAS WANTED: 60000000
+GAS USED:   6469796
+HEIGHT:     1882155
+STORAGE DELTA:  3349 bytes
+STORAGE FEE:    334900ugnot
+TOTAL TX COST:  1334900ugnot
+EVENTS:     [{"from":"g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76","to":"g1lp3jyt43vt42nvnrp9w6fmzkp5nynv53ht77kn","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":3349,"fee_delta":{"denom":"ugnot","amount":334900},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    c15ipfstX+Eaa5nizx7tOANS/vrzpcQVBglIKn7M8/c=
+2) Compliant 2-block window -> PAID_SELLER...
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6840714
+HEIGHT:     1882157
+STORAGE DELTA:  2974 bytes
+STORAGE FEE:    297400ugnot
+TOTAL TX COST:  1297400ugnot
+EVENTS:     [{"bytes_delta":2974,"fee_delta":{"denom":"ugnot","amount":297400},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    4/+/sby28FAr4s05vXn1qTQgHJfGQr/8M64Stv/oqFc=
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6718280
+HEIGHT:     1882158
+STORAGE DELTA:  3979 bytes
+STORAGE FEE:    397900ugnot
+TOTAL TX COST:  1397900ugnot
+EVENTS:     [{"bytes_delta":3979,"fee_delta":{"denom":"ugnot","amount":397900},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    GCwgdeuawEOMyCFrbYuVaW/QpR8kNqbksXSgxs4VpLY=
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7572882
+HEIGHT:     1882159
+STORAGE DELTA:  4004 bytes
+STORAGE FEE:    400400ugnot
+TOTAL TX COST:  1400400ugnot
+EVENTS:     [{"bytes_delta":4004,"fee_delta":{"denom":"ugnot","amount":400400},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    gnmWUUFMF8a8W+gldCWQkBZ6OY6H+kOnYIXrPQCbEkg=
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   8258134
+HEIGHT:     1882160
+STORAGE DELTA:  3990 bytes
+STORAGE FEE:    399000ugnot
+TOTAL TX COST:  1399000ugnot
+EVENTS:     [{"bytes_delta":3990,"fee_delta":{"denom":"ugnot","amount":399000},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    8xvfjoCxiHTvKDDckxKlTJ+r66cRsLUOoHLp9PECH8w=
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7794155
+HEIGHT:     1882161
+STORAGE DELTA:  4003 bytes
+STORAGE FEE:    400300ugnot
+TOTAL TX COST:  1400300ugnot
+EVENTS:     [{"bytes_delta":4003,"fee_delta":{"denom":"ugnot","amount":400300},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    5aCytpfdDrUWnYKMdwtsifNnH5Lp2cffM5aVKgqV0HI=
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   8165479
+HEIGHT:     1882162
+STORAGE DELTA:  4008 bytes
+STORAGE FEE:    400800ugnot
+TOTAL TX COST:  1400800ugnot
+EVENTS:     [{"bytes_delta":4008,"fee_delta":{"denom":"ugnot","amount":400800},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    CjgTP9aH5lcvKgkjY71or9QhoXKNN5Dp6Oik+5J+VZY=
+(1 uint64)
+
+
+OK!
+GAS WANTED: 60000000
+GAS USED:   5966040
+HEIGHT:     1882163
+STORAGE DELTA:  2974 bytes
+STORAGE FEE:    297400ugnot
+TOTAL TX COST:  1297400ugnot
+EVENTS:     [{"from":"g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76","to":"g1qerjnhnc6aq3knk3tjkv3vezx9k5nh7xmzz5yz","coins":[{"denom":"ugnot","amount":5000000}]},{"bytes_delta":2974,"fee_delta":{"denom":"ugnot","amount":297400},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1"}]
+INFO:       
+TX HASH:    FltwSK7WMN574GJnI+yeViYsoNN9B702olQuqE4Akw0=
+("PAID_SELLER" string)
+
+
+OK!
+GAS WANTED: 60000000
+GAS USED:   13178292
+HEIGHT:     1882164
+STORAGE DELTA:  20 bytes
+STORAGE FEE:    2000ugnot
+TOTAL TX COST:  1002000ugnot
+EVENTS:     [{"from":"g1qerjnhnc6aq3knk3tjkv3vezx9k5nh7xmzz5yz","to":"g1xzgxumdwuu4ywk2du3yt4y89fd394xw3xsgz6l","coins":[{"denom":"ugnot","amount":5000000}]},{"bytes_delta":20,"fee_delta":{"denom":"ugnot","amount":2000},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1"}]
+INFO:       
+TX HASH:    4wqRo6eiLsAekjiW0uNSEzzCxqRMFj6AzkOmAAB90sI=
+3) Excursion 2-block window -> REFUNDED_BUYER...
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   8164256
+HEIGHT:     1882167
+STORAGE DELTA:  4005 bytes
+STORAGE FEE:    400500ugnot
+TOTAL TX COST:  1400500ugnot
+EVENTS:     [{"bytes_delta":4005,"fee_delta":{"denom":"ugnot","amount":400500},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    b+GGHy20vH9QoL4Mw31lUNzRghJu393FoLeljciRj1E=
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   8327586
+HEIGHT:     1882168
+STORAGE DELTA:  3997 bytes
+STORAGE FEE:    399700ugnot
+TOTAL TX COST:  1399700ugnot
+EVENTS:     [{"bytes_delta":3997,"fee_delta":{"denom":"ugnot","amount":399700},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    iiVcvCtPSmwhzB8R1MuBaaRcF/1hsbt3czEJ1eIvaAo=
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   8731984
+HEIGHT:     1882169
+STORAGE DELTA:  3994 bytes
+STORAGE FEE:    399400ugnot
+TOTAL TX COST:  1399400ugnot
+EVENTS:     [{"bytes_delta":3994,"fee_delta":{"denom":"ugnot","amount":399400},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    lqx60l6Yi9zwRI/4pBx7g4iKneI8qwT6f1q7tpBzVeo=
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   8637701
+HEIGHT:     1882170
+STORAGE DELTA:  3992 bytes
+STORAGE FEE:    399200ugnot
+TOTAL TX COST:  1399200ugnot
+EVENTS:     [{"bytes_delta":3992,"fee_delta":{"denom":"ugnot","amount":399200},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    Pnq2u0S6UkM+/Nm8QJzRQgZF5SkFrbaAUFBdHhb/U8Y=
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   8911492
+HEIGHT:     1882171
+STORAGE DELTA:  3992 bytes
+STORAGE FEE:    399200ugnot
+TOTAL TX COST:  1399200ugnot
+EVENTS:     [{"bytes_delta":3992,"fee_delta":{"denom":"ugnot","amount":399200},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    /8ftIwhj7d22WiUdOtao8ZUV9apdtZNOJ7Wolo+Ch3A=
+("OK: recorded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   8577246
+HEIGHT:     1882172
+STORAGE DELTA:  3998 bytes
+STORAGE FEE:    399800ugnot
+TOTAL TX COST:  1399800ugnot
+EVENTS:     [{"bytes_delta":3998,"fee_delta":{"denom":"ugnot","amount":399800},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1"}]
+INFO:       
+TX HASH:    0NKOIl347xFLqaWrN5e2LRHMYbI6dhNBViApvjjDO2s=
+(2 uint64)
+
+
+OK!
+GAS WANTED: 60000000
+GAS USED:   5904117
+HEIGHT:     1882173
+STORAGE DELTA:  3921 bytes
+STORAGE FEE:    392100ugnot
+TOTAL TX COST:  1392100ugnot
+EVENTS:     [{"from":"g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76","to":"g1qerjnhnc6aq3knk3tjkv3vezx9k5nh7xmzz5yz","coins":[{"denom":"ugnot","amount":5000000}]},{"bytes_delta":3921,"fee_delta":{"denom":"ugnot","amount":392100},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1"}]
+INFO:       
+TX HASH:    KttsEeQSABiZ4c5cD6pp9ubCnHZjGcPmJRWNFHGarjM=
+("REFUNDED_BUYER" string)
+
+
+OK!
+GAS WANTED: 60000000
+GAS USED:   13420925
+HEIGHT:     1882174
+STORAGE DELTA:  30 bytes
+STORAGE FEE:    3000ugnot
+TOTAL TX COST:  1003000ugnot
+EVENTS:     [{"from":"g1qerjnhnc6aq3knk3tjkv3vezx9k5nh7xmzz5yz","to":"g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76","coins":[{"denom":"ugnot","amount":5000000}]},{"bytes_delta":30,"fee_delta":{"denom":"ugnot","amount":3000},"pkg_path":"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1"}]
+INFO:       
+TX HASH:    v4ZYx2/cFo5hfHmqXRvEeewpw1ihrg3PEjS8WXCstfU=
+4) Equivocation -> DisputeEquivocation slash on w3...
+GAS WANTED: 10000000
+GAS USED:   0
+HEIGHT:     0
+EVENTS:     []
+INFO:       suggested gas-wanted (gas used + 5%): 0
+TX HASH:    

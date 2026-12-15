@@ -21,11 +21,11 @@ Built for the **Gnome Tavern Hackathon** on `gnolang/gno` `v1.8.1` (`296f29ac3a7
 
 ---
 
-## Live `gnoweb` Evidence
+## Live `onyx-1` Evidence (`gnoweb`)
 
-| Feed & Slashed Witness | Temperature Series (`sensor/cold-insulin-02`) | ColdChain Settlements |
+| Live `onyx-1` Feed (`groundtruth/v1`) | Live `onyx-1` Escrow (`coldchain/v1`) | Local `gnodev` Slash View |
 |---|---|---|
-| ![Groundtruth Feed](groundtruth/evidence/groundtruth_uc_gnoweb.png) | ![Temperature Series](groundtruth/evidence/groundtruth_chart_gnoweb.png) | ![ColdChain Escrow](groundtruth/evidence/coldchain_uc_gnoweb.png) |
+| ![Onyx-1 Groundtruth Feed](groundtruth/evidence/onyx1_groundtruth.png) | ![Onyx-1 ColdChain Escrow](groundtruth/evidence/onyx1_coldchain.png) | ![Local Slashed Witness](groundtruth/evidence/groundtruth_uc_gnoweb.png) |
 
 ---
 
