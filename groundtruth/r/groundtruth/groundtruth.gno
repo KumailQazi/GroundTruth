@@ -34,12 +34,13 @@ type Sensor struct {
 }
 
 type Witness struct {
-	SensorID      string
-	Addr          address
-	StakeUgnot    int64
-	Slashed       bool
-	AcceptedCount int64
-	ConflictCount int64
+	SensorID         string
+	Addr             address
+	StakeUgnot       int64
+	Slashed          bool
+	AcceptedCount    int64
+	ConflictCount    int64
+	LastSubmitHeight int64
 }
 
 type storedReading struct {
@@ -156,7 +157,7 @@ func RegisterWitness(cur realm, sensorID string, witnessAddr address) {
 
 // SubmitReading records an attested reading from a registered, unslashed witness.
 // Identical replays in the same (sensor, witness, height) slot are idempotent;
-// conflicting commitments in the same slot slash the witness in O(1).
+// conflicting commitments are stored via keyed AVL lookup (O(log n)).
 func SubmitReading(cur realm, sensorID string, valueMilli int64, height int64, nonce int64) string {
 	caller := cur.Previous().Address()
 	wKey := witnessKey(sensorID, caller)
@@ -201,13 +202,25 @@ func SubmitReading(cur realm, sensorID string, valueMilli int64, height int64, n
 		return "CONFLICT_RECORDED: ready for dispute"
 	}
 
+	rawS := sensors.Get(sensorID)
+	var minInterval int64
+	if rawS != nil {
+		minInterval = rawS.(*Sensor).MinInterval
+	}
+	if minInterval > 0 && w.LastSubmitHeight > 0 && height < w.LastSubmitHeight+minInterval {
+		panic("reading violates sensor MinInterval")
+	}
+
 	readings.Set(slotKey, &storedReading{
 		Reading: r,
 		Digest:  r.Digest(),
 	})
 	w.AcceptedCount++
+	if height > w.LastSubmitHeight {
+		w.LastSubmitHeight = height
+	}
 
-	if rawS := sensors.Get(sensorID); rawS != nil {
+	if rawS != nil {
 		s := rawS.(*Sensor)
 		if height > s.LastHeight {
 			s.LastHeight = height
@@ -318,6 +331,16 @@ func SensorQuorum(sensorID string) (int, bool) {
 		return 0, false
 	}
 	return rawS.(*Sensor).MinWitnesses, true
+}
+
+// SensorMeta returns the metric and unit for a registered sensor.
+func SensorMeta(sensorID string) (string, string, bool) {
+	rawS := sensors.Get(sensorID)
+	if rawS == nil {
+		return "", "", false
+	}
+	s := rawS.(*Sensor)
+	return s.Metric, s.Unit, true
 }
 
 // GetFeedSnapshot returns a full attested window snapshot including active quorum

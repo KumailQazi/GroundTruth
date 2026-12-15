@@ -113,9 +113,8 @@ func TestColdChainL2Matrix(cur realm, t *testing.T) {
 	uassert.True(t, strings.Contains(rendered, "REFUNDED_BUYER"))
 	uassert.True(t, strings.Contains(rendered, "PAID_SELLER"))
 
-	// Cross-realm finalized feed check: unresolved conflict blocks Settle;
-	// after DisputeEquivocation drops active witnesses below RequiredQuorum=3,
-	// Settle fails closed (REFUNDED_BUYER).
+	// Cross-realm fail-closed check: unresolved conflict refunds buyer
+	// without locking escrow, and conflict remains slashable afterward.
 	testing.SetRealm(testing.NewUserRealm(buyer))
 	testing.SetOriginSend(escrow)
 	idConflict := OpenShipment(cross(cur), "insulin-box-9", seller, 2000, 8000, 1, startH, endH)
@@ -124,10 +123,17 @@ func TestColdChainL2Matrix(cur realm, t *testing.T) {
 	groundtruth.SubmitReading(cross(cur), "insulin-box-9", 18900, endH, 99)
 
 	testing.SetRealm(testing.NewUserRealm(keeper))
-	uassert.AbortsWithMessage(t, cur, "feed has unresolved equivocation conflicts", func() {
-		Settle(cross(cur), idConflict)
-	})
-
-	groundtruth.DisputeEquivocation(cross(cur), "insulin-box-9", witness3, endH)
 	uassert.Equal(t, "REFUNDED_BUYER", Settle(cross(cur), idConflict))
+
+	slashRes := groundtruth.DisputeEquivocation(cross(cur), "insulin-box-9", witness3, endH)
+	uassert.Equal(t, "SLASHED: equivocation proven", slashRes)
+
+	// Metric/unit validation: non-temp_c/mC sensor rejected by OpenShipment.
+	testing.SetRealm(testing.NewUserRealm(operator))
+	groundtruth.RegisterSensor(cross(cur), "humidity-1", "humidity", "pct", 0, 1)
+	testing.SetRealm(testing.NewUserRealm(buyer))
+	testing.SetOriginSend(escrow)
+	uassert.AbortsWithMessage(t, cur, "sensor metric/unit must be temp_c/mC", func() {
+		OpenShipment(cross(cur), "humidity-1", seller, 10, 60, 0, startH, endH)
+	})
 }

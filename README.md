@@ -54,6 +54,7 @@ make test
 
 ## Documentation & Proof
 
+* **License:** [MIT](LICENSE)
 * **Full Project README:** [groundtruth/README.md](groundtruth/README.md)
 * **FAQ & Business Use Cases (Tiers 1–5):** [groundtruth/FAQ_AND_USE_CASES.md](groundtruth/FAQ_AND_USE_CASES.md)
 * **Security & Business Plan:** [groundtruth/SECURITY_AND_BUSINESS_PLAN.md](groundtruth/SECURITY_AND_BUSINESS_PLAN.md)

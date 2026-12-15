@@ -42,14 +42,14 @@ Ranked by **2-minute demo clarity**, **economic realism**, and **fit with `p/att
 **With only two sensors, you cannot mathematically determine which one is lying.**
 
 * With an even count of 2, `attest.MedianInt64` deterministically returns the lower-middle value—meaning one low-biased liar could pull the median.
-* **How Groundtruth solves it:** Settlement-critical sensors set `MinWitnesses = 3` (e.g., three independent loggers from different operators/manufacturers). At `3` witnesses, two honest readings outvote one outlier (`[4200, 4300, 15000] → 4300 mC`).
-* **Equivocation vs. Disagreement:** If a witness double-reports two different values for the *same* `(sensorID, witnessAddr, height)` slot, `SubmitReading` records both in `conflicts` (without overwriting the original reading) and `DisputeEquivocation` slashes their `ugnot` stake in `O(1)` using coordinates only.
+* **How Groundtruth solves it:** Settlement-critical sensors set `MinWitnesses = 3` (three staked witness addresses—operational independence depends on separate keys/devices). At `3` witnesses, two honest readings outvote one outlier (`[4200, 4300, 15000] → 4300 mC`).
+* **Equivocation vs. Disagreement:** If a witness double-reports two different values for the *same* `(sensorID, witnessAddr, height)` slot, `SubmitReading` records both in `conflicts` (without overwriting the original reading) and `DisputeEquivocation` slashes their `ugnot` stake via keyed AVL lookup (`O(log n)`) using coordinates only.
 
 ### 3. What happens if war, power loss, or sabotage knocks sensors offline?
 
-**The buyer is automatically refunded (fail-closed design).**
+**If more than 50% of the shipment window loses quorum—or if zero readings arrive—the buyer is automatically refunded (fail-closed design).**
 
-* `coldchain.Settle` requires **at least 50% block coverage** (`samples * 2 >= windowBlocks`) with valid witness quorum, and `samples > 0`.
+* `coldchain.Settle` requires **at least 50% block coverage** (`samples * 2 >= windowBlocks`, `MaxShipmentWindow = 64`), intact witness quorum, and zero unresolved conflicts. (A brief gap under 50% is tolerated while >50% outage refunds the buyer.)
 * **Why:** If missing data paid the seller, a dishonest shipper could simply unplug loggers during a spoilage event and still collect payment. Fail-closed alignment forces the party controlling the hardware (the seller/shipper) to invest in redundant, tamper-resistant loggers and local buffering within the 64-block (`~4 min` on `onyx-1`) submission window.
 * **Mitigations:** Multi-vendor 3-witness redundancy, local offline buffering + `SubmitBatch` Merkle roots, and optional force-majeure insurance overlays as a separate realm.
 

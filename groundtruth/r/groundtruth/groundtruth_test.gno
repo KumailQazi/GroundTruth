@@ -158,3 +158,23 @@ func TestMultiWitnessMedianAndL2Matrix(cur realm, t *testing.T) {
 	uassert.True(t, strings.Contains(rendered, "SLASHED"))
 	uassert.True(t, strings.Contains(rendered, "Recent Attested Series"))
 }
+
+func TestMinIntervalEnforcement(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(operator))
+	RegisterSensor(cross(cur), "interval-sensor", "temp_c", "mC", 10, 1)
+
+	stake := chain.NewCoins(chain.NewCoin("ugnot", MinWitnessStakeUgnot))
+	testing.SetOriginSend(stake)
+	RegisterWitness(cross(cur), "interval-sensor", witness1)
+
+	h := runtime.ChainHeight()
+	if h < 15 {
+		return
+	}
+	testing.SetRealm(testing.NewUserRealm(witness1))
+	uassert.Equal(t, "OK: recorded", SubmitReading(cross(cur), "interval-sensor", 4200, h-10, 1))
+	uassert.AbortsWithMessage(t, cur, "reading violates sensor MinInterval", func() {
+		SubmitReading(cross(cur), "interval-sensor", 4250, h-5, 2)
+	})
+	uassert.Equal(t, "OK: recorded", SubmitReading(cross(cur), "interval-sensor", 4300, h, 3))
+}

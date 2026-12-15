@@ -13,6 +13,9 @@ import (
 	"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth"
 )
 
+// MaxShipmentWindow caps shipment windows to keep Settle() gas bounded on onyx-1.
+const MaxShipmentWindow int64 = 64
+
 type Shipment struct {
 	ID             uint64
 	SensorID       string
@@ -59,12 +62,16 @@ func OpenShipment(
 	if sensorID == "" || !seller.IsValid() || maxMilli < minMilli || maxExcursions < 0 {
 		panic("invalid shipment parameters")
 	}
-	if startHeight <= 0 || endHeight <= startHeight || endHeight-startHeight > groundtruth.MaxHeightWindow {
+	if startHeight <= 0 || endHeight <= startHeight || endHeight-startHeight > MaxShipmentWindow {
 		panic("invalid height window")
 	}
 	quorum, qOK := groundtruth.SensorQuorum(sensorID)
 	if !qOK || quorum <= 0 {
 		panic("unknown sensor")
+	}
+	metric, unit, mOK := groundtruth.SensorMeta(sensorID)
+	if !mOK || metric != "temp_c" || unit != "mC" {
+		panic("sensor metric/unit must be temp_c/mC")
 	}
 
 	escrow := unsafe.OriginSend().AmountOf("ugnot")
@@ -115,15 +122,12 @@ func Settle(cur realm, shipmentID uint64) string {
 		s.MaxMilli,
 	)
 
-	// Verify feed identity, window, digest, and finalized state (no unresolved conflicts).
+	// Verify feed identity, window, and non-empty digest.
 	if snap.SensorID != s.SensorID || snap.FromHeight != s.StartHeight || snap.ToHeight != s.EndHeight {
 		panic("feed snapshot mismatch")
 	}
 	if snap.SnapshotDigest == [32]byte{} {
 		panic("missing feed snapshot digest")
-	}
-	if snap.UnresolvedConflicts > 0 {
-		panic("feed has unresolved equivocation conflicts")
 	}
 
 	// CEI: update state before external coin transfer.
@@ -133,15 +137,17 @@ func Settle(cur realm, shipmentID uint64) string {
 	s.Excursions = snap.Excursions
 	s.SnapshotDigest = snap.SnapshotDigest
 
-	// Fail-closed policy: require intact witness quorum and at least 50%
-	// of window blocks to have valid witness quorum; otherwise refund buyer.
+	// Fail-closed policy: unresolved conflicts, lost witness quorum, <50%
+	// block coverage, or excursions > MaxExcursions all refund the buyer.
+	// Conflicts remain in r/groundtruth for permissionless DisputeEquivocation.
 	windowBlocks := int(s.EndHeight - s.StartHeight + 1)
+	hasConflicts := snap.UnresolvedConflicts > 0
 	quorumLost := snap.MinWitnesses < s.RequiredQuorum || snap.ActiveWitnesses < s.RequiredQuorum
 	insufficientCoverage := !snap.OK || snap.Samples == 0 || snap.Samples*2 < windowBlocks
 
 	recipient := s.Seller
 	outcome := "PAID_SELLER"
-	if quorumLost || insufficientCoverage || snap.Excursions > s.MaxExcursions {
+	if hasConflicts || quorumLost || insufficientCoverage || snap.Excursions > s.MaxExcursions {
 		s.RefundedBuyer = true
 		recipient = s.Buyer
 		outcome = "REFUNDED_BUYER"

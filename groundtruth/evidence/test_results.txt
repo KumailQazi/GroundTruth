@@ -1,5 +1,5 @@
-GNOROOT=/Users/imac/.gno/gno /Users/imac/.gno/bin/gno lint ./...
-GNOROOT=/Users/imac/.gno/gno /Users/imac/.gno/bin/gno test -v ./...
+gno lint ./...
+gno test -v ./...
 === RUN   TestSlotKeySeparatesFields
 --- PASS: TestSlotKeySeparatesFields (0.00s)
 --- GAS:  497663
@@ -21,15 +21,18 @@ GNOROOT=/Users/imac/.gno/gno /Users/imac/.gno/bin/gno test -v ./...
 === RUN   TestValidHeight
 --- PASS: TestValidHeight (0.00s)
 --- GAS:  379542
-ok      ./p/attest 	1.39s
+ok      ./p/attest 	1.30s
+=== RUN   TestColdChainL2Matrix
+--- PASS: TestColdChainL2Matrix (0.02s)
+--- GAS:  19506126
+ok      ./r/coldchain 	1.49s
 === RUN   TestRenderEmptyState
 --- PASS: TestRenderEmptyState (0.00s)
 --- GAS:  1515863
 === RUN   TestMultiWitnessMedianAndL2Matrix
---- PASS: TestMultiWitnessMedianAndL2Matrix (0.02s)
---- GAS:  21809730
-ok      ./r/groundtruth 	1.56s
-=== RUN   TestColdChainL2Matrix
---- PASS: TestColdChainL2Matrix (0.03s)
---- GAS:  19943972
-ok      ./r/coldchain 	1.58s
+--- PASS: TestMultiWitnessMedianAndL2Matrix (0.01s)
+--- GAS:  21823803
+=== RUN   TestMinIntervalEnforcement
+--- PASS: TestMinIntervalEnforcement (0.00s)
+--- GAS:  1912749
+ok      ./r/groundtruth 	1.49s
