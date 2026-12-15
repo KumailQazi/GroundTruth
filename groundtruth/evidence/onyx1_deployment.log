@@ -7,18 +7,18 @@ Chain ID: onyx-1 (https://rpc.onyx.testnets.gno.land:443)
    GAS USED: 14936818
    TX HASH:  wcilqPKpKmWRzdEhrhuwnaxRCiEwvuwk9JYM7Y9RsMw=
 
-2) r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth
-   HEIGHT:   1879764
-   GAS USED: 30189329
-   TX HASH:  uI0aGUdohQdHW/fVtuu3sPOfwdqmyvyRh5xEUptndIY=
+2) r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1
+   HEIGHT:   1882106
+   GAS USED: 31951670
+   TX HASH:  JnFOpSinTc6GVK66GqGcD/2wXc+3sNekTLjdwERfFys=
    qeval Render(""):
-   data: ("# Groundtruth — Attested Real-World Measurements\n\nBlock height: `1879776` | Registered sensors: `0`\n\n_No sensors registered yet._\n" string)
+   data: ("# Groundtruth — Attested Real-World Measurements\n\nBlock height: `1882120` | Registered sensors: `0`\n\n_No sensors registered yet._\n" string)
 
-3) r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain
-   HEIGHT:   1879769
-   GAS USED: 15767922
-   TX HASH:  HhzDILuSwAbjzRz4H2pBnaUk9fqkxKbjIr/EZkbBELg=
+3) r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1
+   HEIGHT:   1882110
+   GAS USED: 16571236
+   TX HASH:  YZzSB14iv1GKu13x3/3w4QycprJZJaW+N1/poa1V2P4=
    qeval Render(""):
-   data: ("# ColdChain — Parametric Shipment Escrow\n\nBlock height: `1879800` | Total shipments: `0`\n\n_No shipments opened yet._\n" string)
+   data: ("# ColdChain — Parametric Shipment Escrow\n\nBlock height: `1882121` | Total shipments: `0`\n\n_No shipments opened yet._\n" string)
 
-Remaining deployer balance: 93701900ugnot
+Remaining deployer balance: 87602200ugnot

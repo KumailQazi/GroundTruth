@@ -7,8 +7,8 @@ Built for the **Gnome Tavern Hackathon** on **Gno.land (`onyx-1`)** against `gno
 ## Live `onyx-1` Deployment
 
 * **Pure package (`p/attest`):** `gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest` (TX `wcilqPKpKmWRzdEhrhuwnaxRCiEwvuwk9JYM7Y9RsMw=`, height `1879760`)
-* **Feed realm (`r/groundtruth`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth) (TX `uI0aGUdohQdHW/fVtuu3sPOfwdqmyvyRh5xEUptndIY=`, height `1879764`)
-* **Escrow realm (`r/coldchain`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain) (TX `HhzDILuSwAbjzRz4H2pBnaUk9fqkxKbjIr/EZkbBELg=`, height `1879769`)
+* **Feed realm (`r/groundtruth/v1`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1) (TX `JnFOpSinTc6GVK66GqGcD/2wXc+3sNekTLjdwERfFys=`, height `1882106`)
+* **Escrow realm (`r/coldchain/v1`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1) (TX `YZzSB14iv1GKu13x3/3w4QycprJZJaW+N1/poa1V2P4=`, height `1882110`)
 
 ## Architecture
 
