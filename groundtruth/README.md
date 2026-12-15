@@ -58,6 +58,8 @@ excursions := attest.CountExcursions([]int64{med}, 2000, 8000)
 4. **Tier 4 — Data Center SLA Penalty Escrow:** Rolling-window thermal SLA enforcement.
 5. **Tier 5 — Solar Carbon Credit Attestation (Roadmap):** Verifiable kWh generation proofs for corporate/DAO credit buyers.
 
+See [FAQ_AND_USE_CASES.md](FAQ_AND_USE_CASES.md) for the full judge/product FAQ (2-vs-3 witness math, fail-closed outage handling, and detailed Tier 1–5 specs).
+
 ## Validation & Known Limitations
 
 All **16 security and settlement properties** were validated end-to-end on `gnodev` (`gno v1.8.1`) with real on-chain balance deltas (`+5000000ugnot` seller payout, `+5000000ugnot` buyer excursion & no-data refunds, `+98000ugnot` net disputer bounty after gas/storage):
