@@ -1,0 +1,67 @@
+=== DEPLOY ===
+Enter password.
+Enter password.
+=== PHASE 0: ENVIRONMENT & SANITY ===
+0.1 status: chain_id=dev height=59
+0.2 balances: deployer=95858600ugnot witnessA=100000000ugnot witnessB=100000000ugnot
+data: ("# Groundtruth — Attested Real-World Measurements\n\nBlock height: `59` | Registered sensors: `0`\n\n_No sensors registered yet._\n" string)
+=== PHASE 1: SENSOR & WITNESS LIFECYCLE ===
+Enter password.
+OK!
+TX HASH:    nCQ0DSa6l0TPDP8qa3T9bo3nUd4HYW1v5SJJsLItj8I=
+PASS [1.2 Sybil non-owner]: aborted as expected -> Data: only sensor owner may register witnesses Data: errors.FmtError{format:"only sensor owner may register witnesses", args:[]interface {}(nil)} 
+Enter password.
+OK!
+TX HASH:    EZlMeKtP8PCclKVESDFAMsnTdqX6RqZ/5LoXeFMHu6g=
+Enter password.
+OK!
+TX HASH:    QYehxzPkJAcpCoZinwDmHxFNR+5JvqclZEeC/xvcAMY=
+PASS [1.5 duplicate witness]: aborted as expected -> Data: witness already registered Data: errors.FmtError{format:"witness already registered", args:[]interface {}(nil)} 
+PASS [1.6 insufficient stake]: aborted as expected -> Data: insufficient witness stake Data: errors.FmtError{format:"insufficient witness stake", args:[]interface {}(nil)} 
+=== PHASE 2: READING INGESTION & IDEMPOTENCY ===
+Enter password.
+("OK: recorded" string)
+Enter password.
+("OK: recorded" string)
+Enter password.
+("OK: idempotent replay" string)
+PASS [2.4 future height]: aborted as expected -> Data: invalid reading height Data: errors.FmtError{format:"invalid reading height", args:[]interface {}(nil)} 
+PASS [2.5 stale height (>64)]: aborted as expected -> Data: invalid reading height Data: errors.FmtError{format:"invalid reading height", args:[]interface {}(nil)} 
+PASS [2.6 unregistered witness]: aborted as expected -> Data: caller is not a registered witness Data: errors.FmtError{format:"caller is not a registered witness", args:[]interface {}(nil)} 
+=== PHASE 3: EQUIVOCATION, EVIDENCE PRESERVATION & SLASHING ===
+Enter password.
+("OK: recorded" string)
+Enter password.
+("CONFLICT_RECORDED: ready for dispute" string)
+3.3 Render sensor/cold-insulin-01 (must still show 4200, NOT 18900):
+data: ("# Groundtruth — Attested Real-World Measurements\n\nBlock height: `96` | Registered sensors: `1`\n\n| Sensor | Metric | Unit | Last Height | Witnesses |\n|---|---|---|---|---|\n| `cold-insulin-01` | temperature | mC | 87 | 2 |\n\n## Witness Status — `cold-insulin-01`\n\n- `g1anuc6zw4pnu4nz90r5xwysgg5px3q2gy2s3787` — **ACTIVE** | Stake: `1000000 ugnot` | Accepted: `1` | Conflicts: `0`\n- `g13lm9a6t9n7mapsw6g77hdq3mustp92n8wgkt7z` — **ACTIVE** | Stake: `1000000 ugnot` | Accepted: `2` | Conflicts: `0`\n\n## Recent Attested Series\n\n```text\nh=74  ▃  4250 mC  [OK]\nh=87  ▃  4200 mC  [OK]\n```\n" string)
+PASS [3.5 anti-framing clean slot]: aborted as expected -> Data: no equivocation conflict recorded for slot Data: errors.FmtError{format:"no equivocation conflict recorded for slot", args:[]interface {}(nil)} 
+Enter password.
+("SLASHED: equivocation proven" string)
+PASS [3.7 double dispute]: aborted as expected -> Data: witness already slashed Data: errors.FmtError{format:"witness already slashed", args:[]interface {}(nil)} 
+PASS [3.8 slashed witness submit]: aborted as expected -> Data: witness is slashed Data: errors.FmtError{format:"witness is slashed", args:[]interface {}(nil)} 
+=== PHASE 4: AGGREGATE & COMPLIANT SETTLEMENT (PAID_SELLER) ===
+Enter password.
+(1 uint64)
+TX HASH:    JrGio2QTaQjUf6bjDq3Yfdi/fxOPvnm9yJPAIHMrNaQ=
+PASS [4.2 early Settle]: aborted as expected -> Data: shipment window not yet closed Data: errors.FmtError{format:"shipment window not yet closed", args:[]interface {}(nil)} 
+Enter password.
+Enter password.
+Enter password.
+Enter password.
+Enter password.
+("PAID_SELLER" string)
+4.5 Balances: buyer(deployer) 87344100ugnot -> 87242100ugnot ; seller 100000000ugnot -> 105000000ugnot
+PASS [4.6 double Settle]: aborted as expected -> Data: shipment already settled Data: errors.FmtError{format:"shipment already settled", args:[]interface {}(nil)} 
+=== PHASE 5: EXCURSION & FAIL-CLOSED SCENARIOS ===
+Enter password.
+Enter password.
+Enter password.
+Enter password.
+Enter password.
+Enter password.
+("REFUNDED_BUYER" string)
+Enter password.
+Enter password.
+("REFUNDED_BUYER" string)
+=== ALL PHASES 0-5 PASSED ===

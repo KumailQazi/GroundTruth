@@ -1,0 +1,35 @@
+GNOROOT=/Users/imac/.gno/gno /Users/imac/.gno/bin/gno lint ./...
+GNOROOT=/Users/imac/.gno/gno /Users/imac/.gno/bin/gno test -v ./...
+=== RUN   TestSlotKeySeparatesFields
+--- PASS: TestSlotKeySeparatesFields (0.00s)
+--- GAS:  497663
+=== RUN   TestEquivocation
+--- PASS: TestEquivocation (0.00s)
+--- GAS:  1040199
+=== RUN   TestDigestBindsAllFieldsAndIsStable
+--- PASS: TestDigestBindsAllFieldsAndIsStable (0.00s)
+--- GAS:  1867966
+=== RUN   TestDigestCanonicalVector
+--- PASS: TestDigestCanonicalVector (0.00s)
+--- GAS:  489080
+=== RUN   TestMedianInt64Matrix
+--- PASS: TestMedianInt64Matrix (0.00s)
+--- GAS:  498983
+=== RUN   TestBatchRootAndExcursionsMatrix
+--- PASS: TestBatchRootAndExcursionsMatrix (0.00s)
+--- GAS:  949320
+=== RUN   TestValidHeight
+--- PASS: TestValidHeight (0.00s)
+--- GAS:  379542
+ok      ./p/attest 	1.40s
+=== RUN   TestRenderEmptyState
+--- PASS: TestRenderEmptyState (0.00s)
+--- GAS:  1515863
+=== RUN   TestMultiWitnessMedianAndL2Matrix
+--- PASS: TestMultiWitnessMedianAndL2Matrix (0.02s)
+--- GAS:  21809492
+ok      ./r/groundtruth 	1.57s
+=== RUN   TestColdChainL2Matrix
+--- PASS: TestColdChainL2Matrix (0.02s)
+--- GAS:  15554935
+ok      ./r/coldchain 	1.58s

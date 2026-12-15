@@ -1,0 +1,27 @@
+Enter password.
+Enter password.
+Enter password.
+Enter password.
+Enter password.
+=== CHECK 1: NON-OVERWRITE ON CONFLICT (PHASE 3.3) ===
+Enter password.
+("OK: recorded" string)
+Enter password.
+("CONFLICT_RECORDED: ready for dispute" string)
+Render line for h=41: data: ("# Groundtruth — Attested Real-World Measurements\n\nBlock height: `49` | Registered sensors: `1`\n\n| Sensor | Metric | Unit | Last Height | Witnesses |\n|---|---|---|---|---|\n| `cold-insulin-01` | temperature | mC | 41 | 2 |\n\n## Witness Status — `cold-insulin-01`\n\n- `g1a00a7e0265y90at24eqjxgf3yjjh0rfxgg03hk` — **ACTIVE** | Stake: `1000000 ugnot` | Accepted: `0` | Conflicts: `0`\n- `g16z3lmayem67ju7nq8kcdw2486d4zdpeccs2czx` — **ACTIVE** | Stake: `1000000 ugnot` | Accepted: `1` | Conflicts: `0`\n\n## Recent Attested Series\n\n```text\nh=41  ▃  4200 mC  [OK]\n```\n" string)
+PASS [Check 1]: Render preserved 4200 mC and rejected 18900 overwrite
+Aggregate at h=41: data: (4200 int64)
+=== CHECK 3: DISPUTER 20% BOUNTY TRANSFER (PHASE 3.6) ===
+Enter password.
+("SLASHED: equivocation proven" string)
+Disputer (keeper) balance: 100000000ugnot -> 100098000ugnot (expected +200000ugnot bounty - 100000ugnot gas - 2000ugnot storage = +98000ugnot net)
+=== CHECK 2: BUYER REFUND BALANCE DELTAS (PHASE 5.3 & 5.5) ===
+Enter password.
+Enter password.
+Enter password.
+Enter password.
+Enter password.
+Phase 5.3 (excursion): ("REFUNDED_BUYER" string) | buyer balance: 94644900ugnot -> 99644900ugnot (exact +5000000ugnot)
+Enter password.
+Enter password.
+Phase 5.5 (no-data):   ("REFUNDED_BUYER" string) | buyer balance: 94195100ugnot -> 99195100ugnot (exact +5000000ugnot)
