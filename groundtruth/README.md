@@ -4,6 +4,12 @@
 
 Built for the **Gnome Tavern Hackathon** on **Gno.land (`onyx-1`)** against `gnolang/gno` `v1.8.1` (commit `296f29ac3a70e2110bdc84c0975aa43625b31132`).
 
+## Live `onyx-1` Deployment
+
+* **Pure package (`p/attest`):** `gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest` (TX `wcilqPKpKmWRzdEhrhuwnaxRCiEwvuwk9JYM7Y9RsMw=`, height `1879760`)
+* **Feed realm (`r/groundtruth`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth) (TX `uI0aGUdohQdHW/fVtuu3sPOfwdqmyvyRh5xEUptndIY=`, height `1879764`)
+* **Escrow realm (`r/coldchain`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain) (TX `HhzDILuSwAbjzRz4H2pBnaUk9fqkxKbjIr/EZkbBELg=`, height `1879769`)
+
 ## Architecture
 
 ```
