@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "./p/attest",
+    "./r/groundtruth",
+    "./r/coldchain",
+]

@@ -1,0 +1,21 @@
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Downloaded scaffold archives
+*.zip
+
+# Local AI agent configs & planning notes
+.agents/
+PLAN.md
+
+# Local temporary files & key material
+tmp/
+*.tmp
+*.bak
+.env
+*.key
+*.mnemonic
+gnohome/
