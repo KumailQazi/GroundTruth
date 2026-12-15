@@ -83,4 +83,4 @@ deploy-all: deploy-p deploy-feed deploy-escrow
 
 qrender:
 	@test -n "$(ADDR)" || (echo "ERROR: set ADDR=g1youraddress" && exit 1)
-	$(GNOKEY) query qeval "gno.land/r/$(ADDR)/groundtruth.Render(\"\")" --remote $(REMOTE)
+	$(GNOKEY) query vm/qeval -data "gno.land/r/$(ADDR)/groundtruth.Render(\"\")" --remote $(REMOTE)

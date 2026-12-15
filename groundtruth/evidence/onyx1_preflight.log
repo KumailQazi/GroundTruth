@@ -1,0 +1,7 @@
+=== TIMESTAMP ===
+2026-12-15T14:39:20Z
+=== ONYX-1 STATUS ===
+chain_id: onyx-1 height: 1879656 catching_up: False
+=== DEPLOYER KEY BALANCE ON ONYX-1 ===
+height: 0
+data: "100000000ugnot"

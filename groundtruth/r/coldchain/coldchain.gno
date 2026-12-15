@@ -10,7 +10,7 @@ import (
 
 	"gno.land/p/nt/avl/v0"
 	"gno.land/p/nt/ufmt/v0"
-	"gno.land/r/g1replacewithyouraddress/groundtruth"
+	"gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth"
 )
 
 type Shipment struct {

@@ -21,15 +21,15 @@ GNOROOT=/Users/imac/.gno/gno /Users/imac/.gno/bin/gno test -v ./...
 === RUN   TestValidHeight
 --- PASS: TestValidHeight (0.00s)
 --- GAS:  379542
-ok      ./p/attest 	1.40s
+ok      ./p/attest 	1.39s
 === RUN   TestRenderEmptyState
 --- PASS: TestRenderEmptyState (0.00s)
 --- GAS:  1515863
 === RUN   TestMultiWitnessMedianAndL2Matrix
 --- PASS: TestMultiWitnessMedianAndL2Matrix (0.02s)
---- GAS:  21809492
-ok      ./r/groundtruth 	1.59s
+--- GAS:  21809730
+ok      ./r/groundtruth 	1.56s
 === RUN   TestColdChainL2Matrix
---- PASS: TestColdChainL2Matrix (0.02s)
---- GAS:  19943497
-ok      ./r/coldchain 	1.61s
+--- PASS: TestColdChainL2Matrix (0.03s)
+--- GAS:  19943972
+ok      ./r/coldchain 	1.58s

@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"gno.land/p/g1replacewithyouraddress/groundtruth/attest"
+	"gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest"
 	"gno.land/p/nt/avl/v0"
 	"gno.land/p/nt/ufmt/v0"
 )
