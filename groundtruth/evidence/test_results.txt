@@ -28,8 +28,8 @@ ok      ./p/attest 	1.40s
 === RUN   TestMultiWitnessMedianAndL2Matrix
 --- PASS: TestMultiWitnessMedianAndL2Matrix (0.02s)
 --- GAS:  21809492
-ok      ./r/groundtruth 	1.57s
+ok      ./r/groundtruth 	1.59s
 === RUN   TestColdChainL2Matrix
 --- PASS: TestColdChainL2Matrix (0.02s)
---- GAS:  15554935
-ok      ./r/coldchain 	1.58s
+--- GAS:  19943497
+ok      ./r/coldchain 	1.61s

@@ -5,6 +5,7 @@ import (
 	"chain/banker"
 	"chain/runtime"
 	"chain/runtime/unsafe"
+	"crypto/sha256"
 	"encoding/hex"
 	"strconv"
 	"strings"
@@ -293,6 +294,108 @@ func SubmitBatch(cur realm, sensorID string, rootHex string, count int, fromHeig
 		FromHeight: fromHeight,
 		ToHeight:   toHeight,
 	})
+}
+
+// FeedSnapshot is a self-verifying summary of a sensor window for cross-realm consumers.
+type FeedSnapshot struct {
+	SensorID            string
+	FromHeight          int64
+	ToHeight            int64
+	MinWitnesses        int
+	ActiveWitnesses     int
+	UnresolvedConflicts int
+	MedianMilli         int64
+	Samples             int
+	Excursions          int64
+	SnapshotDigest      [32]byte
+	OK                  bool
+}
+
+// SensorQuorum returns the configured MinWitnesses quorum for a registered sensor.
+func SensorQuorum(sensorID string) (int, bool) {
+	rawS := sensors.Get(sensorID)
+	if rawS == nil {
+		return 0, false
+	}
+	return rawS.(*Sensor).MinWitnesses, true
+}
+
+// GetFeedSnapshot returns a full attested window snapshot including active quorum
+// and unresolved conflict counts so downstream realms never blindly trust a scalar.
+func GetFeedSnapshot(sensorID string, fromHeight int64, toHeight int64, minMilli int64, maxMilli int64) FeedSnapshot {
+	snap := FeedSnapshot{
+		SensorID:   sensorID,
+		FromHeight: fromHeight,
+		ToHeight:   toHeight,
+	}
+	if fromHeight <= 0 || toHeight < fromHeight || toHeight-fromHeight > MaxHeightWindow {
+		return snap
+	}
+	rawS := sensors.Get(sensorID)
+	rawList := sensorWitnesses.Get(sensorID)
+	if rawS == nil || rawList == nil {
+		return snap
+	}
+	s := rawS.(*Sensor)
+	wAddrs := rawList.([]address)
+	snap.MinWitnesses = s.MinWitnesses
+
+	for _, wa := range wAddrs {
+		rawW := witnesses.Get(witnessKey(sensorID, wa))
+		if rawW != nil && !rawW.(*Witness).Slashed {
+			snap.ActiveWitnesses++
+		}
+	}
+
+	var series []int64
+	for h := fromHeight; h <= toHeight; h++ {
+		var vals []int64
+		for _, wa := range wAddrs {
+			slotKey := attest.Slot{
+				SensorID: sensorID,
+				Witness:  wa.String(),
+				Height:   h,
+			}.Key()
+			if rawC := conflicts.Get(slotKey); rawC != nil {
+				if !rawC.(*Conflict).Resolved {
+					snap.UnresolvedConflicts++
+				}
+			}
+			rawW := witnesses.Get(witnessKey(sensorID, wa))
+			if rawW == nil || rawW.(*Witness).Slashed {
+				continue
+			}
+			if rawR := readings.Get(slotKey); rawR != nil {
+				vals = append(vals, rawR.(*storedReading).Reading.ValueMilli)
+			}
+		}
+		if len(vals) >= s.MinWitnesses {
+			if med, mOK := attest.MedianInt64(vals); mOK {
+				series = append(series, med)
+			}
+		}
+	}
+
+	if len(series) > 0 {
+		if overall, mOK := attest.MedianInt64(series); mOK {
+			snap.MedianMilli = overall
+			snap.Samples = len(series)
+			snap.Excursions = attest.CountExcursions(series, minMilli, maxMilli)
+			snap.OK = true
+		}
+	}
+
+	payload := sensorID + ":" +
+		strconv.FormatInt(fromHeight, 10) + ":" +
+		strconv.FormatInt(toHeight, 10) + ":" +
+		strconv.Itoa(snap.MinWitnesses) + ":" +
+		strconv.Itoa(snap.ActiveWitnesses) + ":" +
+		strconv.Itoa(snap.UnresolvedConflicts) + ":" +
+		strconv.FormatInt(snap.MedianMilli, 10) + ":" +
+		strconv.Itoa(snap.Samples) + ":" +
+		strconv.FormatInt(snap.Excursions, 10)
+	snap.SnapshotDigest = sha256.Sum256([]byte(payload))
+	return snap
 }
 
 // Aggregate computes the per-height witness median, overall median, and

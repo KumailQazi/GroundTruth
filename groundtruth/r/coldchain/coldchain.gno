@@ -14,21 +14,23 @@ import (
 )
 
 type Shipment struct {
-	ID            uint64
-	SensorID      string
-	Buyer         address
-	Seller        address
-	EscrowUgnot   int64
-	MinMilli      int64
-	MaxMilli      int64
-	MaxExcursions int64
-	StartHeight   int64
-	EndHeight     int64
-	Settled       bool
-	RefundedBuyer bool
-	Excursions    int64
-	MedianMilli   int64
-	Samples       int
+	ID             uint64
+	SensorID       string
+	Buyer          address
+	Seller         address
+	EscrowUgnot    int64
+	MinMilli       int64
+	MaxMilli       int64
+	MaxExcursions  int64
+	StartHeight    int64
+	EndHeight      int64
+	RequiredQuorum int
+	Settled        bool
+	RefundedBuyer  bool
+	Excursions     int64
+	MedianMilli    int64
+	Samples        int
+	SnapshotDigest [32]byte
 }
 
 var (
@@ -60,6 +62,10 @@ func OpenShipment(
 	if startHeight <= 0 || endHeight <= startHeight || endHeight-startHeight > groundtruth.MaxHeightWindow {
 		panic("invalid height window")
 	}
+	quorum, qOK := groundtruth.SensorQuorum(sensorID)
+	if !qOK || quorum <= 0 {
+		panic("unknown sensor")
+	}
 
 	escrow := unsafe.OriginSend().AmountOf("ugnot")
 	if escrow <= 0 {
@@ -70,16 +76,17 @@ func OpenShipment(
 	nextShipment++
 
 	shipments.Set(strconv.FormatUint(id, 10), &Shipment{
-		ID:            id,
-		SensorID:      sensorID,
-		Buyer:         cur.Previous().Address(),
-		Seller:        seller,
-		EscrowUgnot:   escrow,
-		MinMilli:      minMilli,
-		MaxMilli:      maxMilli,
-		MaxExcursions: maxExcursions,
-		StartHeight:   startHeight,
-		EndHeight:     endHeight,
+		ID:             id,
+		SensorID:       sensorID,
+		Buyer:          cur.Previous().Address(),
+		Seller:         seller,
+		EscrowUgnot:    escrow,
+		MinMilli:       minMilli,
+		MaxMilli:       maxMilli,
+		MaxExcursions:  maxExcursions,
+		StartHeight:    startHeight,
+		EndHeight:      endHeight,
+		RequiredQuorum: quorum,
 	})
 	return id
 }
@@ -100,7 +107,7 @@ func Settle(cur realm, shipmentID uint64) string {
 		panic("shipment window not yet closed")
 	}
 
-	medianMilli, samples, excursions, ok := groundtruth.Aggregate(
+	snap := groundtruth.GetFeedSnapshot(
 		s.SensorID,
 		s.StartHeight,
 		s.EndHeight,
@@ -108,20 +115,33 @@ func Settle(cur realm, shipmentID uint64) string {
 		s.MaxMilli,
 	)
 
+	// Verify feed identity, window, digest, and finalized state (no unresolved conflicts).
+	if snap.SensorID != s.SensorID || snap.FromHeight != s.StartHeight || snap.ToHeight != s.EndHeight {
+		panic("feed snapshot mismatch")
+	}
+	if snap.SnapshotDigest == [32]byte{} {
+		panic("missing feed snapshot digest")
+	}
+	if snap.UnresolvedConflicts > 0 {
+		panic("feed has unresolved equivocation conflicts")
+	}
+
 	// CEI: update state before external coin transfer.
 	s.Settled = true
-	s.MedianMilli = medianMilli
-	s.Samples = samples
-	s.Excursions = excursions
+	s.MedianMilli = snap.MedianMilli
+	s.Samples = snap.Samples
+	s.Excursions = snap.Excursions
+	s.SnapshotDigest = snap.SnapshotDigest
 
-	// Fail-closed policy: require at least 50% of window blocks to have valid
-	// witness quorum; otherwise (or if excursions > MaxExcursions) refund buyer.
+	// Fail-closed policy: require intact witness quorum and at least 50%
+	// of window blocks to have valid witness quorum; otherwise refund buyer.
 	windowBlocks := int(s.EndHeight - s.StartHeight + 1)
-	insufficientCoverage := !ok || samples == 0 || samples*2 < windowBlocks
+	quorumLost := snap.MinWitnesses < s.RequiredQuorum || snap.ActiveWitnesses < s.RequiredQuorum
+	insufficientCoverage := !snap.OK || snap.Samples == 0 || snap.Samples*2 < windowBlocks
 
 	recipient := s.Seller
 	outcome := "PAID_SELLER"
-	if insufficientCoverage || excursions > s.MaxExcursions {
+	if quorumLost || insufficientCoverage || snap.Excursions > s.MaxExcursions {
 		s.RefundedBuyer = true
 		recipient = s.Buyer
 		outcome = "REFUNDED_BUYER"
