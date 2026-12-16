@@ -24,6 +24,10 @@ Built for the **Gnome Tavern Hackathon** on `gnolang/gno` `v1.8.1` (`296f29ac3a7
 * **Feed Realm (`r/groundtruth/v1`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1) (TX `JnFOpSin...`, height `1882106`)
 * **Escrow Realm (`r/coldchain/v1`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1) (TX `YZzSB14i...`, height `1882110`)
 
+### Mainnet Readiness
+
+`groundtruth/Makefile` already supports `NET=mainnet` (`CHAINID=gnoland-1`, `REMOTE=https://rpc.gno.land:443`), all module and import paths are parameterized via `make paths` + `SUFFIX=/v1`, and `scripts/seed_mainnet.sh` is ready to run. Deployment to `gnoland-1` is one command away (`make deploy-all NET=mainnet KEY=deployer ADDR=g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76`) pending `GNOT` funding on the deployer address.
+
 ---
 
 ## Demo Video (2-Minute Narrated Walkthrough)
