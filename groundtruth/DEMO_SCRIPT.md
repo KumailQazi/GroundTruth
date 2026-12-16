@@ -41,7 +41,7 @@ Split screen layout: **Terminal (left 55%)** + **Browser on `gnoweb` (right 45%)
 
 ### Terminal
 ```bash
-cd /Users/imac/Documents/GNOMETAVERN/groundtruth
+cd groundtruth
 make lint && make test
 ```
 
