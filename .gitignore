@@ -19,3 +19,8 @@ tmp/
 *.key
 *.mnemonic
 gnohome/
+
+# Local Guildhall quest prep & plans
+guildhall-q4/
+guildhall-q6/
+guildhall_gnot_plan.md
