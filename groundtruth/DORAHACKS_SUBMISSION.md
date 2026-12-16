@@ -1,0 +1,73 @@
+# DoraHacks Submission — Copy-Paste Pack
+
+Use these exact fields in the **Create a new Build** form on DoraHacks (`https://dorahacks.io/hackathon/gnome-tavern`).
+
+---
+
+## Left Sidebar Fields
+
+* **Logo (`Upload Logo`):** Upload `groundtruth/evidence/groundtruth_logo.png`
+* **Name of your Build:**
+  ```text
+  Groundtruth
+  ```
+* **Brief description of this Build:**
+  ```text
+  Attested real-world sensor measurements on Gno.land — and a cold-chain escrow that auto-refunds when temperature proof says it spoiled.
+  ```
+* **Tags:** `Go`, `Smart Contracts`, `Gno.land`, `Layer 1`, `DeFi`, `Oracle`, `Supply Chain`
+* **GitHub Repo:**
+  ```text
+  https://github.com/KumailQazi/GroundTruth
+  ```
+* **Video (`.mp4` direct link or upload to YouTube/Loom):**
+  ```text
+  https://github.com/KumailQazi/GroundTruth/raw/main/groundtruth/evidence/groundtruth_demo.mp4
+  ```
+* **Website (Live `groundtruth/v1` Realm on `onyx-1`):**
+  ```text
+  https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1
+  ```
+* **Other (Live `coldchain/v1` Escrow Realm on `onyx-1`):**
+  ```text
+  https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1
+  ```
+
+---
+
+## Describe your Build (Markdown Editor)
+
+Copy and paste everything below the line into the right-hand Markdown editor:
+
+---
+
+### The Problem
+Across 280+ Gnome Tavern builds, zero entries ingest physical-world measurements into Gno.land. Meanwhile, real-world supply chains (like insulin and biologics requiring `2–8 °C` cold-chain transit) still rely on centralized IoT logs that can be edited after spoilage and require slow manual claims adjusters.
+
+### How It Works
+**Groundtruth** turns witness-submitted physical measurements into tamper-evident, economically accountable on-chain state on **Gno.land (`onyx-1`)**, with three cleanly separated components:
+
+1. **`p/<addr>/groundtruth/attest` (Pure Gno Package):** Zero-state, float-free verification primitives—length-prefixed `(sensorID, witness, height)` slot keys, canonical SHA-256 `Reading.Digest()` (pinned test vector `03c25a2c`), replay-safe `IsEquivocation`, bounded `MedianInt64` (`<=31` witnesses), `BatchRoot` (`<=32` leaves), `ValidHeight`, and `CountExcursions`.
+2. **`r/<addr>/groundtruth/v1` (Multi-Witness Feed Realm):** Owner-gated witness staking (`1,000,000 ugnot` minimum bond), per-witness `MinInterval` enforcement, immutable first-reading storage, conflict-pair recording on equivocation, coordinate-only `DisputeEquivocation(sensorID, witnessAddr, height)` slashing with a 20% disputer bounty, `GetFeedSnapshot()`, and `gnoweb` Markdown + Unicode series rendering.
+3. **`r/<addr>/coldchain/v1` (Parametric Cold-Chain Escrow):** Validates `temp_c`/`mC` sensor metadata, locks `ugnot` escrow in `OpenShipment`, and provides permissionless CEI `Settle()` verifying `FeedSnapshot` identity, window (`<=64` blocks), quorum, and digest.
+
+### Key Features
+* **Outlier-Resistant 3-Witness Median:** With 3 staked witness addresses, 1 outlier reading (`15000 mC`) cannot move the integer median (`4300 mC`).
+* **Anti-Framing Equivocation Slashing:** Conflicting submissions are stored in `conflicts` without overwriting the original reading. `DisputeEquivocation` accepts **coordinates only** (never caller-supplied values), making honest-witness framing impossible.
+* **Fail-Closed Parametric Settlement:** `Settle()` automatically refunds the buyer (`REFUNDED_BUYER`) on temperature excursions, unresolved conflicts, lost witness quorum, or `<50%` block coverage—or pays the seller (`PAID_SELLER`) when compliant.
+* **Reusable `p/attest` Primitive:** Any prediction market, insurance pool, or escrow realm can import `attest` in 5 lines.
+
+### Tech Stack
+* **Smart Contracts:** Gno (`gnolang/gno` `v1.8.1`), `chain/runtime`, `chain/banker`, `gno.land/p/nt/avl/v0`, `gno.land/p/nt/ufmt/v0`
+* **Tooling & Testing:** `gno fmt`, `gno lint`, `gno test`, `gnodev`, `gnokey`, `gnoweb`
+* **Simulator & Agent Skill:** `scripts/seed_onyx_v1.sh`, `scripts/sim_demo.sh`, `skills/groundtruth/SKILL.md`
+
+### Hackathon Requirements & Live Deployment (`onyx-1`)
+* **Pure Package (`p/attest`):** `gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest` (height `1879760`, TX `wcilqPKpKmWRzdEhrhuwnaxRCiEwvuwk9JYM7Y9RsMw=`)
+* **Feed Realm (`r/groundtruth/v1`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1) (height `1882106`, TX `JnFOpSinTc6GVK66GqGcD/2wXc+3sNekTLjdwERfFys=`)
+* **Escrow Realm (`r/coldchain/v1`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1) (height `1882110`, TX `YZzSB14iv1GKu13x3/3w4QycprJZJaW+N1/poa1V2P4=`)
+* **Live `onyx-1` Populated Evidence:**
+  * `PAID_SELLER` (`5000000 ugnot` to seller): TX `4wqRo6eiLsAekjiW0uNSEzzCxqRMFj6AzkOmAAB90sI=` (height `1882164`)
+  * `REFUNDED_BUYER` (`5000000 ugnot` to buyer): TX `v4ZYx2/cFo5hfHmqXRvEeewpw1ihrg3PEjS8WXCstfU=` (height `1882174`)
+  * `DisputeEquivocation` slash + `200000 ugnot` bounty: TX `6aUE6eigg+C/0ZPzoMHMUtqZrvv+/8Nurd+0CMBGUvo=` (height `1882388`)
+* **Data Provenance Note:** Live readings on `onyx-1` are simulated demo/test readings submitted via `gnokey` from separate witness accounts; physical ESP32/SHT31 hardware is post-hackathon.
