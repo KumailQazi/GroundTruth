@@ -6,6 +6,8 @@ Built for the **Gnome Tavern Hackathon** on **Gno.land (`onyx-1`)** against `gno
 
 ## Judge Quickstart
 
+**Mainnet readiness:** The repository supports `NET=mainnet` deployment via `make deploy-all NET=mainnet KEY=... ADDR=...`. All realm paths, import paths, and documentation are mainnet-ready. The only barrier to mainnet deployment was GNOT funding: the hackathon's second and final GNOT batch was distributed on December 16 (announced by @gnolang on X) without Groundtruth receiving an allocation, and no further batches will be sent.
+
 * **Live Feed (`onyx-1`):** [groundtruth/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1) (`1` sensor, `2` `ACTIVE` + `1` `SLASHED` witness)
 * **Live Escrow (`onyx-1`):** [coldchain/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1) (`#1 PAID_SELLER`, `#2 REFUNDED_BUYER`)
 * **Key TXs ([onyx1_seeded.log](evidence/onyx1_seeded.log)):** `PAID_SELLER` `4wqRo6ei...` | `REFUNDED_BUYER` `v4ZYx2/c...` | `DisputeEquivocation` slash `6aUE6eig...`
