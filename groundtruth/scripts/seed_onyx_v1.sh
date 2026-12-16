@@ -5,7 +5,7 @@ set -euo pipefail
 # 3 staked witness addresses, PAID_SELLER + REFUNDED_BUYER shipments, and a SLASHED witness.
 # Prompts ONCE for your deployer key password.
 
-GNOKEY="${GNOKEY:-/Users/imac/.gno/bin/gnokey}"
+GNOKEY="${GNOKEY:-gnokey}"
 RPC="https://rpc.onyx.testnets.gno.land:443"
 CID="onyx-1"
 ADDR="g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76"
