@@ -20,9 +20,9 @@ Use these exact fields in the **Create a new Build** form on DoraHacks (`https:/
   ```text
   https://github.com/KumailQazi/GroundTruth
   ```
-* **Video (`.mp4` direct link or upload to YouTube/Loom):**
+* **Video (YouTube):**
   ```text
-  https://github.com/KumailQazi/GroundTruth/raw/main/groundtruth/evidence/groundtruth_demo.mp4
+  https://youtu.be/sDd6tfDsGYY
   ```
 * **Website (Live `groundtruth/v1` Realm on `onyx-1`):**
   ```text
