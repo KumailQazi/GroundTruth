@@ -1,6 +1,7 @@
 # DoraHacks Submission — Copy-Paste Pack
 
-Use these exact fields in the **Create a new Build** form on DoraHacks (`https://dorahacks.io/hackathon/gnome-tavern`).
+* **Live DoraHacks Build:** `https://dorahacks.io/build/54942`
+* **Form:** `https://dorahacks.io/hackathon/gnome-tavern`
 
 ---
 
