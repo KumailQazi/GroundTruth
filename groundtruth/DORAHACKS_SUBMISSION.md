@@ -41,6 +41,9 @@ Copy and paste everything below the line into the right-hand Markdown editor:
 
 ---
 
+**Mainnet deployment link:** TBD  
+**Mainnet realm or package path:** TBD
+
 ### The Problem
 Across 280+ Gnome Tavern builds, zero entries ingest physical-world measurements into Gno.land. Meanwhile, real-world supply chains (like insulin and biologics requiring `2–8 °C` cold-chain transit) still rely on centralized IoT logs that can be edited after spoilage and require slow manual claims adjusters.
 
