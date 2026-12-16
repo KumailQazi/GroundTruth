@@ -4,6 +4,13 @@
 
 Built for the **Gnome Tavern Hackathon** on **Gno.land (`onyx-1`)** against `gnolang/gno` `v1.8.1` (commit `296f29ac3a70e2110bdc84c0975aa43625b31132`).
 
+## Judge Quickstart
+
+* **Live Feed (`onyx-1`):** [groundtruth/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1) (`1` sensor, `2` `ACTIVE` + `1` `SLASHED` witness)
+* **Live Escrow (`onyx-1`):** [coldchain/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1) (`#1 PAID_SELLER`, `#2 REFUNDED_BUYER`)
+* **Key TXs ([onyx1_seeded.log](evidence/onyx1_seeded.log)):** `PAID_SELLER` `4wqRo6ei...` | `REFUNDED_BUYER` `v4ZYx2/c...` | `DisputeEquivocation` slash `6aUE6eig...`
+* **Data Provenance:** Live readings are **simulated demo/test readings** submitted via `gnokey` from separate witness keys; witness admission is owner-gated.
+
 ## Live `onyx-1` Deployment
 
 * **Pure package (`p/attest`):** `gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest` (TX `wcilqPKpKmWRzdEhrhuwnaxRCiEwvuwk9JYM7Y9RsMw=`, height `1879760`)

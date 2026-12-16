@@ -10,11 +10,17 @@ GNO     ?= gno
 GNOKEY  ?= gnokey
 GNODEV  ?= gnodev
 
+NET     ?= onyx-1
+ifeq ($(NET),mainnet)
+REMOTE  ?= https://rpc.gno.land:443
+CHAINID ?= gnoland-1
+else
 REMOTE  ?= https://rpc.onyx.testnets.gno.land:443
 CHAINID ?= onyx-1
+endif
 GASFEE  ?= 1000000ugnot
 MAXDEP  ?= 200000000ugnot
-SUFFIX  ?=
+SUFFIX  ?= /v1
 
 .PHONY: help check-vars fmt lint test devnet key paths \
         deploy-p deploy-feed deploy-escrow deploy-all qrender
