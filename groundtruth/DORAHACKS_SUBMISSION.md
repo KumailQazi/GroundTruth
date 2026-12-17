@@ -48,6 +48,10 @@ Copy and paste everything below the line into the right-hand Markdown editor:
 
 ## Mainnet Deployment (gnoland-1)
 
+**Groundtruth is a multi-witness attestation primitive for Gno.land that turns physical sensor readings into economically enforceable on-chain state.**
+
+**Demo Video (1:43):** [https://youtu.be/wDPfXllsuwc](https://youtu.be/wDPfXllsuwc) — narrated walkthrough of the live Safe Corridor dashboard, witness consensus, parametric escrow studio, and on-chain proof certificates.
+
 Mainnet deployment link: https://gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1  
 Mainnet realm or package path:
 * `gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest` (**LIVE** on `gnoland-1`, height `2341859`, TX `HS1fBqqqyksXef+/z/slp/jTc7bfz9VkiEDBRr9ufaw=`)
@@ -64,6 +68,8 @@ Mainnet realm or package path:
 
 ### The Problem
 Across 280+ Gnome Tavern builds, zero entries ingest physical-world measurements into Gno.land. Meanwhile, real-world supply chains (like insulin and biologics requiring `2–8 °C` cold-chain transit) still rely on centralized IoT logs that can be edited after spoilage and require slow manual claims adjusters.
+
+Gno.land's deterministic execution, transparent package imports, and `gnoweb` Markdown rendering make it the ideal chain for auditable physical-world oracles — no opaque off-chain compute required.
 
 ### How It Works
 **Groundtruth** turns witness-submitted physical measurements into tamper-evident, economically accountable on-chain state on **Gno.land (`onyx-1`)**, with three cleanly separated components:
@@ -83,11 +89,11 @@ Across 280+ Gnome Tavern builds, zero entries ingest physical-world measurements
 2. **Tier 2 — Agricultural Commodity Escrow:** Multi-metric provenance (`temp_c` + `humidity`) for green coffee, cocoa, or wine shipments (`temp_excursions <= T_max AND humidity_excursions <= H_max`).
 3. **Tier 3 — Parametric Frost Insurance for Vineyards:** Crop/frost policies settle directly from `groundtruth.Aggregate` + `p/attest` (`excursionCount >= 3` below `-2 °C`) without slow manual claims adjusters.
 4. **Tier 4 — Data Center Thermal SLA Penalty Escrow:** Rolling-window server room monitoring (`> 30 °C`) triggering automated per-incident SLA fee deductions.
-5. **Tier 5 — Solar Carbon Credit Attestation (Roadmap):** Verifiable kWh generation proofs for corporate and DAO carbon credit buyers.
+5. **Tier 5 — Solar Carbon Credit Attestation (Post-Hackathon Roadmap):** Verifiable kWh generation proofs for corporate and DAO carbon credit buyers.
 
 ### Tech Stack
 * **Smart Contracts:** Gno (`gnolang/gno` `v1.8.1`), `chain/runtime`, `chain/banker`, `gno.land/p/nt/avl/v0`, `gno.land/p/nt/ufmt/v0`
-* **Interactive Web App:** React 19, TypeScript, Vite 6, Tailwind CSS v4, Adena Wallet (`window.adena.DoContract`), Vercel Serverless TM2 RPC proxy ([https://groundtruth-web-navy.vercel.app](https://groundtruth-web-navy.vercel.app))
+* **Interactive Web App:** React 19, TypeScript, Vite 6, Tailwind CSS v4, Adena Wallet integration, deployed on Vercel with a serverless RPC proxy for seamless chain reads ([https://groundtruth-web-navy.vercel.app](https://groundtruth-web-navy.vercel.app))
 * **Tooling & Testing:** `gno fmt`, `gno lint`, `gno test`, `gnodev`, `gnokey`, `gnoweb`
 * **Simulator & Agent Skill:** `scripts/seed_onyx_v1.sh`, `scripts/sim_demo.sh`, `skills/groundtruth/SKILL.md`
 
