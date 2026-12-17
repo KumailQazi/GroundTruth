@@ -25,7 +25,11 @@
   ```text
   https://youtu.be/sDd6tfDsGYY
   ```
-* **Website (Live `groundtruth/v1` Realm on `onyx-1`):**
+* **Website (Interactive Web App on Vercel):**
+  ```text
+  https://groundtruth-web-navy.vercel.app
+  ```
+* **Live `groundtruth/v1` Realm (`onyx-1`):**
   ```text
   https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1
   ```

@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { ArrowUpRight, CheckCircle2, ExternalLink, Package, RefreshCw } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, ExternalLink, FileCheck2, Package, RefreshCw } from 'lucide-react'
 import { NETWORKS, REALM_PATHS, type NetworkId } from '../lib/networks'
-import { formatBoundsC, formatGnot, parseColdchainMarkdown } from '../lib/parseRender'
+import { formatBoundsC, formatGnot, parseColdchainMarkdown, type ParsedShipment } from '../lib/parseRender'
 
 interface EscrowBoardProps {
   network: NetworkId
@@ -12,7 +12,9 @@ interface EscrowBoardProps {
   error: string
   canTransact: boolean
   onRefresh: () => void
+  onSwitchToOnyx: () => void
   onSettle: (shipmentId: string) => void
+  onInspectProof: (shipment: ParsedShipment) => void
 }
 
 export function EscrowBoard({
@@ -22,7 +24,9 @@ export function EscrowBoard({
   error,
   canTransact,
   onRefresh,
+  onSwitchToOnyx,
   onSettle,
+  onInspectProof,
 }: EscrowBoardProps) {
   const [view, setView] = useState<'visual' | 'raw'>('visual')
   const shipments = parseColdchainMarkdown(markdown)
@@ -82,8 +86,17 @@ export function EscrowBoard({
             <div className="h-24 rounded-xl bg-[#141B29]" />
           </div>
         ) : error ? (
-          <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs">
-            {error}
+          <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span>{error}</span>
+            {network === 'gnoland-1' && (
+              <button
+                type="button"
+                onClick={onSwitchToOnyx}
+                className="px-2.5 py-1 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-[11px]"
+              >
+                Open Live onyx-1 Demo
+              </button>
+            )}
           </div>
         ) : view === 'raw' ? (
           <div className="gno-markdown text-xs text-zinc-300 overflow-x-auto">
@@ -110,17 +123,26 @@ export function EscrowBoard({
                       <span className="font-mono text-sm font-semibold text-white">{s.sensor}</span>
                     </div>
 
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide ${
-                        paid
-                          ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                          : refunded
-                            ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                            : 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
-                      }`}
-                    >
-                      {s.status}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onInspectProof(s)}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#07090E] hover:bg-[#1C2538] border border-[#1F293D] text-[11px] text-sky-300 font-medium"
+                      >
+                        <FileCheck2 size={11} /> Proof
+                      </button>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide ${
+                          paid
+                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                            : refunded
+                              ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                              : 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
+                        }`}
+                      >
+                        {s.status}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">

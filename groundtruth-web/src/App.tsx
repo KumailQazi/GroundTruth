@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useState } from 'react'
-import { AlertCircle, CheckCircle2, ShieldCheck, Wallet } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Radio, ShieldCheck, Wallet } from 'lucide-react'
+import { AuditModal } from './components/AuditModal'
 import { ColdchainActions } from './components/ColdchainActions'
 import { EscrowBoard } from './components/EscrowBoard'
 import { FeedBoard } from './components/FeedBoard'
 import { GroundtruthActions } from './components/GroundtruthActions'
+import { TempBandChart } from './components/TempBandChart'
 import { callRealmWithAdena, connectAdenaWallet, type AdenaAccount } from './lib/adena'
+import { formatGnoError } from './lib/errors'
 import { fetchLatestHeight, fetchRender } from './lib/gno'
 import { NETWORKS, REALM_PATHS, type NetworkId } from './lib/networks'
-import { formatGnot, parseColdchainMarkdown, parseGroundtruthMarkdown } from './lib/parseRender'
+import { formatGnot, parseColdchainMarkdown, parseGroundtruthMarkdown, type ParsedShipment } from './lib/parseRender'
 
 export default function App() {
   const [network, setNetwork] = useState<NetworkId>('onyx-1')
@@ -21,6 +24,8 @@ export default function App() {
   const [loading, setLoading] = useState(true)
 
   const [prefillDispute, setPrefillDispute] = useState<{ witness: string; height: string } | null>(null)
+  const [auditShipment, setAuditShipment] = useState<ParsedShipment | null>(null)
+  const [livePoll, setLivePoll] = useState(true)
   const [txNotice, setTxNotice] = useState<{ kind: 'info' | 'ok' | 'err'; text: string } | null>(null)
   const [busyTx, setBusyTx] = useState(false)
 
@@ -57,6 +62,14 @@ export default function App() {
     void loadAll()
   }, [loadAll])
 
+  useEffect(() => {
+    if (!livePoll) return
+    const timer = setInterval(() => {
+      void loadAll()
+    }, 15000)
+    return () => clearInterval(timer)
+  }, [livePoll, loadAll])
+
   async function handleConnect() {
     try {
       const acc = await connectAdenaWallet()
@@ -90,7 +103,7 @@ export default function App() {
     } catch (err) {
       setTxNotice({
         kind: 'err',
-        text: err instanceof Error ? err.message : `${func} failed`,
+        text: formatGnoError(err),
       })
     } finally {
       setBusyTx(false)
@@ -123,6 +136,20 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setLivePoll((v) => !v)}
+              className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-mono transition-colors ${
+                livePoll
+                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                  : 'bg-[#0E131D] border-[#1F293D] text-zinc-400'
+              }`}
+              title="Toggle 15s auto-refresh"
+            >
+              <Radio size={12} className={livePoll ? 'animate-pulse' : ''} />
+              {livePoll ? 'Live 15s' : 'Paused'}
+            </button>
+
             <div className="flex bg-[#0E131D] border border-[#1F293D] rounded-xl p-0.5 text-xs">
               {(['onyx-1', 'gnoland-1'] as const).map((net) => (
                 <button
@@ -220,6 +247,8 @@ export default function App() {
           </div>
         )}
 
+        <TempBandChart shipments={shipments} />
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <FeedBoard
             network={network}
@@ -227,6 +256,7 @@ export default function App() {
             loading={loading}
             error={gtError}
             onRefresh={() => void loadAll()}
+            onSwitchToOnyx={() => setNetwork('onyx-1')}
             onPrefillDispute={(witness, h) => setPrefillDispute({ witness, height: h })}
           />
           <EscrowBoard
@@ -236,9 +266,18 @@ export default function App() {
             error={ccError}
             canTransact={!busyTx && !!account}
             onRefresh={() => void loadAll()}
+            onSwitchToOnyx={() => setNetwork('onyx-1')}
             onSettle={(id) => void handleExecute(REALM_PATHS.coldchain, 'Settle', [id])}
+            onInspectProof={(shipment) => setAuditShipment(shipment)}
           />
         </div>
+
+        <AuditModal
+          shipment={auditShipment}
+          witnesses={witnesses}
+          network={network}
+          onClose={() => setAuditShipment(null)}
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <GroundtruthActions

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { PlusCircle, ShieldAlert, Thermometer, UserPlus } from 'lucide-react'
+import { Layers, PlusCircle, ShieldAlert, Thermometer, UserPlus } from 'lucide-react'
 import { REALM_PATHS } from '../lib/networks'
 
-type Tab = 'reading' | 'dispute' | 'sensor' | 'witness'
+type Tab = 'reading' | 'batch' | 'dispute' | 'sensor' | 'witness'
 
 interface GroundtruthActionsProps {
   latestHeight: number | null
@@ -40,10 +40,19 @@ export function GroundtruthActions({
 
   const [witnessAddr, setWitnessAddr] = useState('')
 
+  const [batchRoot, setBatchRoot] = useState('')
+  const [batchCount, setBatchCount] = useState('4')
+  const [batchFrom, setBatchFrom] = useState('')
+  const [batchTo, setBatchTo] = useState('')
+
   useEffect(() => {
     if (latestHeight && !height) setHeight(String(latestHeight))
     if (latestHeight && !disputeHeight) setDisputeHeight(String(latestHeight))
-  }, [latestHeight, height, disputeHeight])
+    if (latestHeight && !batchFrom && !batchTo) {
+      setBatchFrom(String(Math.max(1, latestHeight - 4)))
+      setBatchTo(String(latestHeight))
+    }
+  }, [latestHeight, height, disputeHeight, batchFrom, batchTo])
 
   useEffect(() => {
     if (prefillDispute) {
@@ -67,6 +76,7 @@ export function GroundtruthActions({
         <div className="flex flex-wrap gap-1 bg-[#07090E] border border-[#1F293D] rounded-lg p-0.5">
           {[
             { id: 'reading', label: 'Reading', icon: Thermometer },
+            { id: 'batch', label: 'Batch', icon: Layers },
             { id: 'dispute', label: 'Dispute', icon: ShieldAlert },
             { id: 'sensor', label: 'Sensor', icon: PlusCircle },
             { id: 'witness', label: 'Witness', icon: UserPlus },
@@ -157,6 +167,61 @@ export function GroundtruthActions({
               className="w-full py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 disabled:opacity-40 text-slate-950 font-semibold text-xs tracking-wide transition-colors"
             >
               Sign &amp; Submit Attested Reading
+            </button>
+          </form>
+        )}
+
+        {tab === 'batch' && (
+          <form
+            className="space-y-3"
+            onSubmit={(e) => {
+              e.preventDefault()
+              void onExecute(REALM_PATHS.groundtruth, 'SubmitBatch', [
+                sensorID.trim(),
+                batchRoot.trim(),
+                batchCount.trim(),
+                batchFrom.trim(),
+                batchTo.trim(),
+              ])
+            }}
+          >
+            <p className="text-xs text-zinc-400">
+              Anchor a Merkle batch commitment (<code className="font-mono text-sky-300">BatchRoot</code>, max 32 leaves).
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className={labelCls}>Sensor ID</label>
+                <input className={inputCls} value={sensorID} onChange={(e) => setSensorID(e.target.value)} required />
+              </div>
+              <div>
+                <label className={labelCls}>Count (1..32)</label>
+                <input type="number" min="1" max="32" className={inputCls} value={batchCount} onChange={(e) => setBatchCount(e.target.value)} required />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelCls}>Merkle Root (64-char hex)</label>
+                <input
+                  className={inputCls}
+                  placeholder="64 hex characters..."
+                  value={batchRoot}
+                  onChange={(e) => setBatchRoot(e.target.value)}
+                  required
+                />
+              </div>
+              <div>
+                <label className={labelCls}>From Height</label>
+                <input type="number" className={inputCls} value={batchFrom} onChange={(e) => setBatchFrom(e.target.value)} required />
+              </div>
+              <div>
+                <label className={labelCls}>To Height</label>
+                <input type="number" className={inputCls} value={batchTo} onChange={(e) => setBatchTo(e.target.value)} required />
+              </div>
+            </div>
+            <button
+              type="submit"
+              disabled={disabled}
+              className="w-full py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 disabled:opacity-40 text-slate-950 font-semibold text-xs transition-colors"
+            >
+              Submit Batch Commitment
             </button>
           </form>
         )}

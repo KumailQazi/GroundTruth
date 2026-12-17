@@ -11,6 +11,7 @@ interface FeedBoardProps {
   loading: boolean
   error: string
   onRefresh: () => void
+  onSwitchToOnyx: () => void
   onPrefillDispute: (witnessAddr: string, height: string) => void
 }
 
@@ -20,6 +21,7 @@ export function FeedBoard({
   loading,
   error,
   onRefresh,
+  onSwitchToOnyx,
   onPrefillDispute,
 }: FeedBoardProps) {
   const [view, setView] = useState<'visual' | 'raw'>('visual')
@@ -89,8 +91,17 @@ export function FeedBoard({
           </div>
         ) : error ? (
           <div className="space-y-3">
-            <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs">
-              {error}
+            <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
+              <span>{error}</span>
+              {network === 'gnoland-1' && (
+                <button
+                  type="button"
+                  onClick={onSwitchToOnyx}
+                  className="px-2.5 py-1 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-[11px]"
+                >
+                  Open Live onyx-1 Demo
+                </button>
+              )}
             </div>
             {network === 'gnoland-1' && (
               <div className="space-y-2">

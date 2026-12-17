@@ -76,7 +76,15 @@ export async function fetchRender(
 
   const resp = payload.result?.response?.ResponseBase
   if (resp?.Error) {
-    throw new Error(resp.Log || 'Package not found or inert on this network')
+    const raw = resp.Log || ''
+    if (/InvalidPkgPathError|package not found/i.test(raw)) {
+      throw new Error(
+        network === 'gnoland-1'
+          ? 'Mainnet package is parked in gnoland-1 inert state pending GovDAO activation.'
+          : 'Package not found on this network.',
+      )
+    }
+    throw new Error(raw.split('\n')[0] || 'Package query failed')
   }
   if (!resp?.Data) {
     throw new Error('Empty response from vm/qrender')

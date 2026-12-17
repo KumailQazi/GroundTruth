@@ -8,7 +8,8 @@ Built for the **Gnome Tavern Hackathon** on `gnolang/gno` `v1.8.1` (`296f29ac3a7
 
 ## Judge Quickstart (Verify in 60 Seconds)
 
-1. **Open Live Feed (`onyx-1`):** [groundtruth/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1) — shows `cold-insulin-01`, 3 staked witness addresses (`2` `ACTIVE`, `1` `SLASHED` with `Conflicts: 1`), and attested series.
+1. **Open Live Web App (Vercel):** [https://groundtruth-web-navy.vercel.app](https://groundtruth-web-navy.vercel.app) — interactive Option B UI with Adena wallet integration, `°C` slider presets, SVG safe-band chart, exportable JSON/PDF attestation certificates, and `onyx-1` / `gnoland-1` toggle.
+2. **Open Live Feed (`onyx-1`):** [groundtruth/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1) — shows `cold-insulin-01`, 3 staked witness addresses (`2` `ACTIVE`, `1` `SLASHED` with `Conflicts: 1`), and attested series.
 2. **Open Live Escrow (`onyx-1`):** [coldchain/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1) — shows `#1 PAID_SELLER` (`0` excursions, `5000000 ugnot` paid) and `#2 REFUNDED_BUYER` (`2` excursions, `5000000 ugnot` refunded).
 3. **Verify On-Chain TXs ([full log](groundtruth/evidence/onyx1_seeded.log)):**
    * `PAID_SELLER`: `4wqRo6eiLsAekjiW0uNSEzzCxqRMFj6AzkOmAAB90sI=` (height `1882164`)
