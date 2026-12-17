@@ -109,4 +109,4 @@ Gno.land's deterministic execution, transparent package imports, and `gnoweb` Ma
 
 ### Team
 * **Kumail Raza** — Data & Analytics Engineer with 10+ years of experience in finance and statistics, Microsoft Certified Azure AI & Data Engineer.
-* **Marium Asif** — Instructional Designer and AI Engineer.
+* **Marium Asif** — Learning Tool Developer and AI Engineer.
