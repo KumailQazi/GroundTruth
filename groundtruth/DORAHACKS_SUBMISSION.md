@@ -106,3 +106,6 @@ Gno.land's deterministic execution, transparent package imports, and `gnoweb` Ma
   * `REFUNDED_BUYER` (`5000000 ugnot` to buyer): TX `v4ZYx2/cFo5hfHmqXRvEeewpw1ihrg3PEjS8WXCstfU=` (height `1882174`)
   * `DisputeEquivocation` slash + `200000 ugnot` bounty: TX `6aUE6eigg+C/0ZPzoMHMUtqZrvv+/8Nurd+0CMBGUvo=` (height `1882388`)
 * **Data Provenance Note:** Live readings on `onyx-1` are simulated demo/test readings submitted via `gnokey` from separate witness accounts; physical ESP32/SHT31 hardware is post-hackathon.
+
+### Team
+Built by **Kumail Raza** — Data & Analytics Engineer with 10+ years of experience in finance and statistics, Microsoft Certified Azure AI & Data Engineer.
