@@ -78,8 +78,16 @@ Across 280+ Gnome Tavern builds, zero entries ingest physical-world measurements
 * **Fail-Closed Parametric Settlement:** `Settle()` automatically refunds the buyer (`REFUNDED_BUYER`) on temperature excursions, unresolved conflicts, lost witness quorum, or `<50%` block coverage—or pays the seller (`PAID_SELLER`) when compliant.
 * **Reusable `p/attest` Primitive:** Any prediction market, insurance pool, or escrow realm can import `attest` in 5 lines.
 
+### Business Use Cases (Tier 1 Live, Tiers 2–5 Extensions)
+1. **Tier 1 — Cold-Chain Pharmaceutical Escrow (Live Demo):** Insulin, vaccines, and biologics shipped at `2–8 °C` with automatic `ugnot` payout (`PAID_SELLER`) or fail-closed refund (`REFUNDED_BUYER`) on excursions.
+2. **Tier 2 — Agricultural Commodity Escrow:** Multi-metric provenance (`temp_c` + `humidity`) for green coffee, cocoa, or wine shipments (`temp_excursions <= T_max AND humidity_excursions <= H_max`).
+3. **Tier 3 — Parametric Frost Insurance for Vineyards:** Crop/frost policies settle directly from `groundtruth.Aggregate` + `p/attest` (`excursionCount >= 3` below `-2 °C`) without slow manual claims adjusters.
+4. **Tier 4 — Data Center Thermal SLA Penalty Escrow:** Rolling-window server room monitoring (`> 30 °C`) triggering automated per-incident SLA fee deductions.
+5. **Tier 5 — Solar Carbon Credit Attestation (Roadmap):** Verifiable kWh generation proofs for corporate and DAO carbon credit buyers.
+
 ### Tech Stack
 * **Smart Contracts:** Gno (`gnolang/gno` `v1.8.1`), `chain/runtime`, `chain/banker`, `gno.land/p/nt/avl/v0`, `gno.land/p/nt/ufmt/v0`
+* **Interactive Web App:** React 19, TypeScript, Vite 6, Tailwind CSS v4, Adena Wallet (`window.adena.DoContract`), Vercel Serverless TM2 RPC proxy ([https://groundtruth-web-navy.vercel.app](https://groundtruth-web-navy.vercel.app))
 * **Tooling & Testing:** `gno fmt`, `gno lint`, `gno test`, `gnodev`, `gnokey`, `gnoweb`
 * **Simulator & Agent Skill:** `scripts/seed_onyx_v1.sh`, `scripts/sim_demo.sh`, `skills/groundtruth/SKILL.md`
 
