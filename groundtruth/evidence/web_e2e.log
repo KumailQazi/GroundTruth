@@ -1,0 +1,39 @@
+=== 1. Local Vite Server Check (http://localhost:5173) ===
+GET http://localhost:5173/ -> HTTP 200
+
+=== 2. Vercel Serverless Proxy Check (/api/rpc -> onyx-1 status) ===
+onyx-1 network: onyx-1 height: 1919395
+
+=== 3. Vercel /api/rpc -> onyx-1 groundtruth/v1:sensor/cold-insulin-01 ===
+# Groundtruth — Attested Real-World Measurements
+
+Block height: `1919395` | Registered sensors: `1`
+
+| Sensor | Metric | Unit | Last Height | Witnesses |
+|---|---|---|---|---|
+| `cold-insulin-01` | temp_c | mC | 1882384 | 3 |
+
+## Witness Status — `cold-insulin-01`
+
+- `g1hnyv8mh77227ltvrpr35m9nwdx563ycfx66fra` — **ACTIVE** | Stake: `1000000 ugnot` | Accepted: `4` | Conflicts: `0`
+- `g1rzcurz98yuacrwty032dlkpadcrjkgug4z3242` — **ACTIVE** | Stake: `1000000 ugnot` | Accepted: `4` | Conflicts: `0`
+- `g18s62wwmet5snxkxglqjxsnyxcsg759a5z8naew` — **SLASHED** | Stake: `0 ugnot` | Accepted: `5` | Conflicts: `1`
+
+## Recent Attested Series
+
+_No active witness-quorum readings in recent window._
+
+
+=== 4. Vercel /api/rpc -> onyx-1 coldchain/v1: ===
+# ColdChain — Parametric Shipment Escrow
+
+Block height: `1919395` | Total shipments: `2`
+
+| ID | Sensor | Window | Bounds (mC) | Escrow (ugnot) | Status | Excursions |
+|---|---|---|---|---|---|---|
+| #1 | `cold-insulin-01` | 1882155..1882156 | [2000, 8000] | 5000000 | PAID_SELLER | 0 |
+| #2 | `cold-insulin-01` | 1882164..1882165 | [2000, 8000] | 5000000 | REFUNDED_BUYER | 2 |
+
+
+=== 5. Vercel /api/rpc -> gnoland-1 status & inert package check ===
+gnoland-1 network: gnoland-1 height: 2343212

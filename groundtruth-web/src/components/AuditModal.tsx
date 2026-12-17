@@ -54,9 +54,17 @@ export function AuditModal({ shipment, witnesses, network, onClose }: AuditModal
 
   const gnowebUrl = `${NETWORKS[network].gnowebBase}/${REALM_PATHS.coldchain.replace(/^gno\.land\//, '')}`
 
+  const isOnyx = network === 'onyx-1'
+  const shipmentTx =
+    isOnyx && shipment.id === '1'
+      ? { hash: '4wqRo6eiLsAekjiW0uNSEzzCxqRMFj6AzkOmAAB90sI=', height: '1882164', median: '4.3 °C' }
+      : isOnyx && shipment.id === '2'
+        ? { hash: 'v4ZYx2/cFo5hfHmqXRvEeewpw1ihrg3PEjS8WXCstfU=', height: '1882174', median: '9.4 °C' }
+        : null
+
   return (
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-xl bg-[#0E131D] border border-[#1F293D] rounded-2xl overflow-hidden shadow-2xl">
+      <div className="audit-certificate w-full max-w-xl max-h-[90vh] overflow-y-auto bg-[#0E131D] border border-[#1F293D] rounded-2xl shadow-2xl">
         <div className="px-5 py-4 border-b border-[#1F293D] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ShieldCheck size={18} className="text-emerald-400" />
@@ -111,6 +119,34 @@ export function AuditModal({ shipment, witnesses, network, onClose }: AuditModal
             </div>
           </div>
 
+          {shipmentTx && (
+            <div className="p-2.5 rounded-lg bg-[#07090E] border border-[#1F293D] font-mono text-[11px] space-y-1">
+              <div className="text-zinc-400">
+                Median: <span className="text-white">{shipmentTx.median}</span> · Settled block:{' '}
+                <span className="text-white">#{shipmentTx.height}</span>
+              </div>
+              <div className="truncate text-emerald-400">TX: {shipmentTx.hash}</div>
+            </div>
+          )}
+
+          {witnesses.length > 0 && (
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-medium text-zinc-400">Verifying Witnesses</div>
+              <div className="p-2.5 rounded-lg bg-[#07090E] border border-[#1F293D] font-mono text-[11px] space-y-1">
+                {witnesses.map((w) => (
+                  <div key={w.address} className="flex items-center justify-between gap-2">
+                    <span className="text-zinc-300 truncate">
+                      {w.address.slice(0, 12)}...{w.address.slice(-6)}
+                    </span>
+                    <span className={w.status === 'SLASHED' ? 'text-red-400' : 'text-emerald-400'}>
+                      {w.status} · {formatGnot(w.stakeUgnot)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="space-y-1.5">
             <div className="text-[11px] font-medium text-zinc-400">
               {network === 'onyx-1' ? 'Onyx-1 Proven TXs' : 'Mainnet MsgAddPackage TXs'}
@@ -132,7 +168,7 @@ export function AuditModal({ shipment, witnesses, network, onClose }: AuditModal
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div className="no-print flex flex-wrap items-center justify-between gap-2 pt-1">
             <div className="flex items-center gap-2">
               <button
                 type="button"
