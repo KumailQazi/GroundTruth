@@ -6,7 +6,7 @@ Built for the **Gnome Tavern Hackathon** on **Gno.land (`onyx-1`)** against `gno
 
 ## Judge Quickstart
 
-**Mainnet readiness:** The repository supports `NET=mainnet` deployment via `make deploy-all NET=mainnet KEY=... ADDR=...`. All realm paths, import paths, and documentation are mainnet-ready. The only barrier to mainnet deployment was GNOT funding: the hackathon's second and final GNOT batch was distributed on December 16 (announced by @gnolang on X) without Groundtruth receiving an allocation, and no further batches will be sent.
+**Mainnet status (`gnoland-1`):** All three `MsgAddPackage` transactions (`p/attest`, `r/groundtruth/v1`, `r/coldchain/v1`) were funded and confirmed on `gnoland-1` (`success: true`, heights `2341859`, `2341864`, `2341868`), and are currently parked in `gnoland-1` inert state pending GovDAO/organizer activation. Full live interactive `gnoweb` UI and seeded TXs are running on `onyx-1` below.
 
 * **Live Feed (`onyx-1`):** [groundtruth/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1) (`1` sensor, `2` `ACTIVE` + `1` `SLASHED` witness)
 * **Live Escrow (`onyx-1`):** [coldchain/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1) (`#1 PAID_SELLER`, `#2 REFUNDED_BUYER`)
@@ -19,9 +19,13 @@ Built for the **Gnome Tavern Hackathon** on **Gno.land (`onyx-1`)** against `gno
 * **Feed realm (`r/groundtruth/v1`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1) (TX `JnFOpSinTc6GVK66GqGcD/2wXc+3sNekTLjdwERfFys=`, height `1882106`)
 * **Escrow realm (`r/coldchain/v1`):** [https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1](https://onyx.testnets.gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1) (TX `YZzSB14iv1GKu13x3/3w4QycprJZJaW+N1/poa1V2P4=`, height `1882110`)
 
-### Mainnet Readiness
+### Mainnet Submission (`gnoland-1`)
 
-`Makefile` already supports `NET=mainnet` (`CHAINID=gnoland-1`, `REMOTE=https://rpc.gno.land:443`), all module and import paths are parameterized via `make paths` + `SUFFIX=/v1`, and `scripts/seed_mainnet.sh` is ready to run. Deployment to `gnoland-1` is one command away (`make deploy-all NET=mainnet KEY=deployer ADDR=g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76`) pending `GNOT` funding on the deployer address.
+All three packages were broadcast and confirmed on `gnoland-1` mainnet (`success: true`, indexed on `indexer.gno.land`), currently parked in `gnoland-1` inert state pending GovDAO/organizer activation:
+
+* **`p/attest`:** `gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest` (height `2341859`, TX `HS1fBqqqyksXef+/z/slp/jTc7bfz9VkiEDBRr9ufaw=`)
+* **`r/groundtruth/v1`:** `gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1` (height `2341864`, TX `i6InmSOC++lA+OJbK6mg/Wq6xBW7Rc8IrLPp4wr7Dtw=`)
+* **`r/coldchain/v1`:** `gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1` (height `2341868`, TX `qatbdGP1/6oDE1GlwiDE+IXNPC81Io0GXvAs1QZ2JNM=`)
 
 ## Architecture
 

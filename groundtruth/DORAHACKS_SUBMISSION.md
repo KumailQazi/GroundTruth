@@ -44,8 +44,11 @@ Copy and paste everything below the line into the right-hand Markdown editor:
 
 ## Mainnet Deployment (gnoland-1)
 
-Mainnet deployment link: TBD — awaiting GNOT distribution  
-Mainnet realm or package path: TBD — awaiting GNOT distribution
+Mainnet deployment link: https://gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1 *(and `coldchain/v1` — all 3 `MsgAddPackage` TXs succeeded on `gnoland-1`, currently parked in inert state pending GovDAO/organizer activation)*  
+Mainnet realm or package path:
+* `gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest` (height `2341859`, TX `HS1fBqqqyksXef+/z/slp/jTc7bfz9VkiEDBRr9ufaw=`)
+* `gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1` (height `2341864`, TX `i6InmSOC++lA+OJbK6mg/Wq6xBW7Rc8IrLPp4wr7Dtw=`)
+* `gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1` (height `2341868`, TX `qatbdGP1/6oDE1GlwiDE+IXNPC81Io0GXvAs1QZ2JNM=`)
 
 ---
 
