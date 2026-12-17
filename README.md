@@ -37,7 +37,7 @@ All three packages were broadcast and confirmed on `gnoland-1` mainnet (`success
 
 ## Demo Video (2-Minute Narrated Walkthrough)
 
-* **Production Web App Demo (v2 UI on Vercel):** [YouTube (`https://youtu.be/wDPfXIIsuwc`)](https://youtu.be/wDPfXIIsuwc) · [groundtruth/evidence/groundtruth_app_demo.mp4](groundtruth/evidence/groundtruth_app_demo.mp4) (`1m 43s`, 1080p narrated walkthrough of `https://groundtruth-web-navy.vercel.app`: Safe Corridor & Time-Series charts, 3-witness consensus & slash, `°C` presets, Proof Certificate modal, and `gnoland-1` mainnet TXs)
+* **Production Web App Demo (v2 UI on Vercel):** [YouTube (`https://youtu.be/wDPfXllsuwc`)](https://youtu.be/wDPfXllsuwc) · [groundtruth/evidence/groundtruth_app_demo.mp4](groundtruth/evidence/groundtruth_app_demo.mp4) (`1m 43s`, 1080p narrated walkthrough of `https://groundtruth-web-navy.vercel.app`: Safe Corridor & Time-Series charts, 3-witness consensus & slash, `°C` presets, Proof Certificate modal, and `gnoland-1` mainnet TXs)
 * **Protocol / CLI Walkthrough:** [groundtruth/evidence/groundtruth_demo.mp4](groundtruth/evidence/groundtruth_demo.mp4) (`1m 56s`, 1080p narrated walkthrough covering 3-witness median, anti-framing `DisputeEquivocation`, 20% slash bounty, and `ColdChain` `PAID_SELLER` / `REFUNDED_BUYER` balance deltas)
 * **Video Script:** [groundtruth/DEMO_SCRIPT.md](groundtruth/DEMO_SCRIPT.md)
 
