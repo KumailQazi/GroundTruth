@@ -128,6 +128,19 @@ export function FeedBoard({
           <div className="gno-markdown text-xs text-zinc-300 overflow-x-auto">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{markdown}</ReactMarkdown>
           </div>
+        ) : sensors.length === 0 && witnesses.length === 0 ? (
+          <div className="p-4 rounded-xl bg-[#141B29] border border-[#1F293D] text-xs text-zinc-300 flex flex-wrap items-center justify-between gap-2">
+            <span>No sensors or witnesses found on {network}.</span>
+            {network === 'gnoland-1' && (
+              <button
+                type="button"
+                onClick={onSwitchToOnyx}
+                className="px-2.5 py-1 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-[11px]"
+              >
+                Open Live onyx-1 Demo
+              </button>
+            )}
+          </div>
         ) : (
           <div className="space-y-4">
             {sensors.map((sensor) => (

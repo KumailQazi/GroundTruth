@@ -6,6 +6,7 @@ import { EscrowBoard } from './components/EscrowBoard'
 import { FeedBoard } from './components/FeedBoard'
 import { GroundtruthActions } from './components/GroundtruthActions'
 import { TempBandChart } from './components/TempBandChart'
+import { WorkflowStrip } from './components/WorkflowStrip'
 import { callRealmWithAdena, connectAdenaWallet, type AdenaAccount } from './lib/adena'
 import { formatGnoError } from './lib/errors'
 import { fetchLatestHeight, fetchRender } from './lib/gno'
@@ -246,6 +247,8 @@ export default function App() {
             <span className="break-all font-mono">{txNotice.text}</span>
           </div>
         )}
+
+        <WorkflowStrip />
 
         <TempBandChart shipments={shipments} />
 

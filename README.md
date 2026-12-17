@@ -51,6 +51,21 @@ All three packages were broadcast and confirmed on `gnoland-1` mainnet (`success
 
 ---
 
+## How It Works (Visual Workflow)
+
+![Groundtruth Architecture & Cold-Chain Escrow Flow](groundtruth/evidence/groundtruth_architecture.jpg)
+
+```mermaid
+flowchart LR
+    W["3 Bonded Witnesses\n(1 GNOT stake each)"] -->|"SubmitReading\n(milli-Celsius int64)"| GT["r/groundtruth/v1\nMulti-Witness Feed"]
+    GT -->|"Pure verification"| ATT["p/attest\nSHA-256 Digest + Median"]
+    GT -->|"Conflicting digest\nstored without overwrite"| CONF["DisputeEquivocation\n(coordinates only)"]
+    CONF -->|"Slash liar stake"| BOUNTY["20% Disputer Bounty"]
+    GT -->|"GetFeedSnapshot\n(quorum + coverage >= 50%)"| CC["r/coldchain/v1\nParametric Escrow"]
+    CC -->|"0 excursions in 2-8 C"| PAID["PAID_SELLER"]
+    CC -->|"Excursion or fail-closed"| REF["REFUNDED_BUYER"]
+```
+
 ## Architecture
 
 ```text
