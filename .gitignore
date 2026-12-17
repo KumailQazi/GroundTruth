@@ -25,3 +25,9 @@ guildhall-q4/
 guildhall-q6/
 guildhall-q1/
 guildhall_gnot_plan.md
+
+# Frontend build/tool artifacts
+node_modules/
+groundtruth-web/dist/
+groundtruth-web/.vercel/
+.env.local
