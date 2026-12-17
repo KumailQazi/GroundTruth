@@ -48,11 +48,17 @@ Copy and paste everything below the line into the right-hand Markdown editor:
 
 ## Mainnet Deployment (gnoland-1)
 
-Mainnet deployment link: https://gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1 *(and `coldchain/v1` — all 3 `MsgAddPackage` TXs succeeded on `gnoland-1`, currently parked in inert state pending GovDAO/organizer activation)*  
+Mainnet deployment link: https://gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1  
 Mainnet realm or package path:
-* `gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest` (height `2341859`, TX `HS1fBqqqyksXef+/z/slp/jTc7bfz9VkiEDBRr9ufaw=`)
-* `gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1` (height `2341864`, TX `i6InmSOC++lA+OJbK6mg/Wq6xBW7Rc8IrLPp4wr7Dtw=`)
-* `gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1` (height `2341868`, TX `qatbdGP1/6oDE1GlwiDE+IXNPC81Io0GXvAs1QZ2JNM=`)
+* `gno.land/p/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/attest` (**LIVE** on `gnoland-1`, height `2341859`, TX `HS1fBqqqyksXef+/z/slp/jTc7bfz9VkiEDBRr9ufaw=`)
+* `gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/groundtruth/v1` (**LIVE** on `gnoland-1`, height `2341864`, TX `i6InmSOC++lA+OJbK6mg/Wq6xBW7Rc8IrLPp4wr7Dtw=`)
+* `gno.land/r/g1dmgu5lnzlhp6397dq3zfw6pts33sm44evlnl76/coldchain/v1` (confirmed `MsgAddPackage`, height `2341868`, TX `qatbdGP1/6oDE1GlwiDE+IXNPC81Io0GXvAs1QZ2JNM=`)
+
+### Judge Verification (30 Seconds)
+1. **Open Live Web App:** [https://groundtruth-web-navy.vercel.app/](https://groundtruth-web-navy.vercel.app/)
+2. **See Safe Corridor & Time-Series Charts:** `#1 PAID_SELLER` (`4.3 °C`, green) and `#2 REFUNDED_BUYER` (`9.4 °C`, amber/red excursion).
+3. **Click `Proof` on any Escrow Card:** Inspect the attestation certificate, verifying witnesses, settled TX hash, and PDF/JSON export.
+4. **Verify On-Chain:** Switch between **`onyx-1`** (live populated demo, height `1882106`) and **`gnoland-1`** (live `groundtruth/v1` + mainnet TXs).
 
 ---
 
