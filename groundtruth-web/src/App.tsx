@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useState } from 'react'
-import { AlertCircle, CheckCircle2, Wallet } from 'lucide-react'
+import { AlertCircle, CheckCircle2, ShieldCheck, Wallet } from 'lucide-react'
 import { ColdchainActions } from './components/ColdchainActions'
+import { EscrowBoard } from './components/EscrowBoard'
+import { FeedBoard } from './components/FeedBoard'
 import { GroundtruthActions } from './components/GroundtruthActions'
-import { MarkdownPanel } from './components/MarkdownPanel'
 import { callRealmWithAdena, connectAdenaWallet, type AdenaAccount } from './lib/adena'
 import { fetchLatestHeight, fetchRender } from './lib/gno'
 import { NETWORKS, REALM_PATHS, type NetworkId } from './lib/networks'
+import { formatGnot, parseColdchainMarkdown, parseGroundtruthMarkdown } from './lib/parseRender'
 
 export default function App() {
   const [network, setNetwork] = useState<NetworkId>('onyx-1')
   const [account, setAccount] = useState<AdenaAccount | null>(null)
   const [latestHeight, setLatestHeight] = useState<number | null>(null)
-  const [sensorSubpath, setSensorSubpath] = useState('sensor/cold-insulin-01')
 
   const [gtMarkdown, setGtMarkdown] = useState('')
   const [gtError, setGtError] = useState('')
@@ -19,6 +20,7 @@ export default function App() {
   const [ccError, setCcError] = useState('')
   const [loading, setLoading] = useState(true)
 
+  const [prefillDispute, setPrefillDispute] = useState<{ witness: string; height: string } | null>(null)
   const [txNotice, setTxNotice] = useState<{ kind: 'info' | 'ok' | 'err'; text: string } | null>(null)
   const [busyTx, setBusyTx] = useState(false)
 
@@ -26,7 +28,7 @@ export default function App() {
     setLoading(true)
     const [heightRes, gtRes, ccRes] = await Promise.allSettled([
       fetchLatestHeight(network),
-      fetchRender(network, REALM_PATHS.groundtruth, sensorSubpath),
+      fetchRender(network, REALM_PATHS.groundtruth, 'sensor/cold-insulin-01'),
       fetchRender(network, REALM_PATHS.coldchain, ''),
     ])
 
@@ -49,7 +51,7 @@ export default function App() {
       setCcError(ccRes.reason instanceof Error ? ccRes.reason.message : 'Failed to load ColdChain')
     }
     setLoading(false)
-  }, [network, sensorSubpath])
+  }, [network])
 
   useEffect(() => {
     void loadAll()
@@ -95,29 +97,40 @@ export default function App() {
     }
   }
 
+  const { witnesses } = parseGroundtruthMarkdown(gtMarkdown)
+  const shipments = parseColdchainMarkdown(ccMarkdown)
+  const activeWitnesses = witnesses.filter((w) => w.status === 'ACTIVE').length
+  const slashedWitnesses = witnesses.filter((w) => w.status === 'SLASHED').length
+  const totalEscrowed = shipments.reduce((sum, s) => sum + s.escrowUgnot, 0)
+
   return (
-    <div className="min-h-screen bg-[#0B1120] text-slate-100">
-      <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div className="min-h-screen bg-[#07090E] text-zinc-100">
+      <header className="border-b border-[#1F293D] bg-[#07090E]/90 backdrop-blur sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Groundtruth" className="w-9 h-9 rounded-lg border border-slate-700" />
+            <img src="/logo.png" alt="Groundtruth" className="w-9 h-9 rounded-xl border border-[#1F293D]" />
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-white">Groundtruth</h1>
-              <p className="text-[11px] text-slate-400 hidden sm:block">
-                Attested Real-World Sensors &amp; ColdChain Escrow on Gno.land
+              <div className="flex items-center gap-2">
+                <h1 className="text-base sm:text-lg font-bold tracking-tight text-white">Groundtruth</h1>
+                <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-mono text-emerald-300">
+                  <ShieldCheck size={11} /> Gno.land
+                </span>
+              </div>
+              <p className="text-[11px] text-zinc-400 hidden sm:block">
+                If the temp proof says it spoiled, the escrow refunds itself.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="flex bg-slate-900 border border-slate-800 rounded-lg p-0.5 text-xs">
+          <div className="flex items-center gap-2.5">
+            <div className="flex bg-[#0E131D] border border-[#1F293D] rounded-xl p-0.5 text-xs">
               {(['onyx-1', 'gnoland-1'] as const).map((net) => (
                 <button
                   key={net}
                   type="button"
                   onClick={() => setNetwork(net)}
-                  className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
-                    network === net ? 'bg-sky-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
+                  className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
+                    network === net ? 'bg-sky-400 text-slate-950 font-semibold' : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
                   {net}
@@ -128,92 +141,102 @@ export default function App() {
             <button
               type="button"
               onClick={() => void handleConnect()}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
                 account
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
+                  : 'bg-sky-400 hover:bg-sky-300 text-slate-950'
               }`}
             >
-              <Wallet size={15} />
-              {account ? `${account.address.slice(0, 8)}...${account.address.slice(-5)}` : 'Connect Adena'}
+              <Wallet size={14} />
+              {account ? `${account.address.slice(0, 7)}...${account.address.slice(-4)}` : 'Connect Adena'}
             </button>
           </div>
         </div>
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-        <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-400" />
-              <span className="font-semibold text-slate-200">{NETWORKS[network].label}</span>
-              {latestHeight && (
-                <span className="text-slate-400 font-mono">· block #{latestHeight}</span>
-              )}
+        {/* Bento KPI Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="p-4 rounded-2xl bg-[#0E131D] border border-[#1F293D]">
+            <div className="text-[11px] text-zinc-400">Network Tip ({network})</div>
+            <div className="mt-1 font-mono text-lg font-bold text-white flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              {latestHeight ? `#${latestHeight.toLocaleString()}` : '—'}
             </div>
-            <p className="text-slate-400">{NETWORKS[network].statusNote}</p>
           </div>
-          <div className="font-mono text-[11px] text-slate-400 space-y-0.5">
-            <div>p/attest: {REALM_PATHS.attest}</div>
-            <div>groundtruth/v1 &amp; coldchain/v1</div>
+
+          <div className="p-4 rounded-2xl bg-[#0E131D] border border-[#1F293D]">
+            <div className="text-[11px] text-zinc-400">Witness Quorum</div>
+            <div className="mt-1 font-mono text-lg font-bold text-emerald-400">
+              {activeWitnesses}/{witnesses.length || 3} Active
+            </div>
           </div>
+
+          <div className="p-4 rounded-2xl bg-[#0E131D] border border-[#1F293D]">
+            <div className="text-[11px] text-zinc-400">Equivocators Slashed</div>
+            <div className="mt-1 font-mono text-lg font-bold text-amber-400">
+              {slashedWitnesses} Caught
+            </div>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#0E131D] border border-[#1F293D]">
+            <div className="text-[11px] text-zinc-400">Escrow Volume</div>
+            <div className="mt-1 font-mono text-lg font-bold text-sky-400">
+              {totalEscrowed > 0 ? formatGnot(totalEscrowed) : '0 GNOT'}
+            </div>
+          </div>
+        </div>
+
+        {/* 3-Step Quick Guide Bar */}
+        <div className="px-4 py-3 rounded-2xl bg-[#0E131D] border border-[#1F293D] flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-2 py-0.5 rounded-md bg-[#141B29] text-sky-300 font-mono text-[11px]">
+              1. Connect Adena
+            </span>
+            <span>→</span>
+            <span className="px-2 py-0.5 rounded-md bg-[#141B29] text-emerald-300 font-mono text-[11px]">
+              2. Pick 4.2 °C / 9.4 °C preset
+            </span>
+            <span>→</span>
+            <span className="px-2 py-0.5 rounded-md bg-[#141B29] text-amber-300 font-mono text-[11px]">
+              3. Open or Settle Shipment
+            </span>
+          </div>
+          <span className="font-mono text-[11px] text-zinc-500">{NETWORKS[network].statusNote}</span>
         </div>
 
         {txNotice && (
           <div
-            className={`p-3.5 rounded-xl border text-xs flex items-center gap-2.5 ${
+            className={`p-3.5 rounded-2xl border text-xs flex items-center gap-2.5 ${
               txNotice.kind === 'ok'
-                ? 'bg-emerald-950/40 border-emerald-600/50 text-emerald-200'
+                ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200'
                 : txNotice.kind === 'err'
-                  ? 'bg-red-950/40 border-red-600/50 text-red-200'
-                  : 'bg-sky-950/40 border-sky-600/50 text-sky-200'
+                  ? 'bg-red-950/40 border-red-500/40 text-red-200'
+                  : 'bg-sky-950/40 border-sky-500/40 text-sky-200'
             }`}
           >
             {txNotice.kind === 'ok' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
-            <span className="break-all">{txNotice.text}</span>
+            <span className="break-all font-mono">{txNotice.text}</span>
           </div>
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <MarkdownPanel
-            title="Groundtruth Sensor Feed"
-            subtitle={REALM_PATHS.groundtruth}
-            pkgPath={REALM_PATHS.groundtruth}
+          <FeedBoard
             network={network}
             markdown={gtMarkdown}
             loading={loading}
             error={gtError}
             onRefresh={() => void loadAll()}
-            subpathControl={
-              <div className="flex items-center gap-2 text-xs">
-                <span className="text-slate-400">Render view:</span>
-                {['', 'sensor/cold-insulin-01'].map((path) => (
-                  <button
-                    key={path || 'root'}
-                    type="button"
-                    onClick={() => setSensorSubpath(path)}
-                    className={`px-2.5 py-1 rounded font-mono text-[11px] ${
-                      sensorSubpath === path
-                        ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
-                        : 'bg-slate-800 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    {path || 'root ("")'}
-                  </button>
-                ))}
-              </div>
-            }
+            onPrefillDispute={(witness, h) => setPrefillDispute({ witness, height: h })}
           />
-
-          <MarkdownPanel
-            title="ColdChain Parametric Escrow"
-            subtitle={REALM_PATHS.coldchain}
-            pkgPath={REALM_PATHS.coldchain}
+          <EscrowBoard
             network={network}
             markdown={ccMarkdown}
             loading={loading}
             error={ccError}
+            canTransact={!busyTx && !!account}
             onRefresh={() => void loadAll()}
+            onSettle={(id) => void handleExecute(REALM_PATHS.coldchain, 'Settle', [id])}
           />
         </div>
 
@@ -221,6 +244,7 @@ export default function App() {
           <GroundtruthActions
             latestHeight={latestHeight}
             disabled={busyTx || !account}
+            prefillDispute={prefillDispute}
             onExecute={handleExecute}
           />
           <ColdchainActions

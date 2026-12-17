@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ShieldAlert, Thermometer, UserPlus, PlusCircle } from 'lucide-react'
+import { PlusCircle, ShieldAlert, Thermometer, UserPlus } from 'lucide-react'
 import { REALM_PATHS } from '../lib/networks'
 
 type Tab = 'reading' | 'dispute' | 'sensor' | 'witness'
@@ -7,10 +7,22 @@ type Tab = 'reading' | 'dispute' | 'sensor' | 'witness'
 interface GroundtruthActionsProps {
   latestHeight: number | null
   disabled: boolean
+  prefillDispute?: { witness: string; height: string } | null
   onExecute: (pkgPath: string, func: string, args: string[], sendUgnot?: string) => Promise<void>
 }
 
-export function GroundtruthActions({ latestHeight, disabled, onExecute }: GroundtruthActionsProps) {
+const TEMP_PRESETS = [
+  { label: 'Safe 4.2 °C', milli: 4200, tone: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+  { label: 'Spoiled 9.4 °C', milli: 9400, tone: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+  { label: 'Outlier 15.0 °C', milli: 15000, tone: 'bg-red-500/15 text-red-300 border-red-500/30' },
+]
+
+export function GroundtruthActions({
+  latestHeight,
+  disabled,
+  prefillDispute,
+  onExecute,
+}: GroundtruthActionsProps) {
   const [tab, setTab] = useState<Tab>('reading')
 
   const [sensorID, setSensorID] = useState('cold-insulin-01')
@@ -29,50 +41,55 @@ export function GroundtruthActions({ latestHeight, disabled, onExecute }: Ground
   const [witnessAddr, setWitnessAddr] = useState('')
 
   useEffect(() => {
-    if (latestHeight && !height) {
-      setHeight(String(latestHeight))
-    }
-    if (latestHeight && !disputeHeight) {
-      setDisputeHeight(String(latestHeight))
-    }
+    if (latestHeight && !height) setHeight(String(latestHeight))
+    if (latestHeight && !disputeHeight) setDisputeHeight(String(latestHeight))
   }, [latestHeight, height, disputeHeight])
 
+  useEffect(() => {
+    if (prefillDispute) {
+      setTab('dispute')
+      setDisputeWitness(prefillDispute.witness)
+      if (prefillDispute.height) setDisputeHeight(prefillDispute.height)
+    }
+  }, [prefillDispute])
+
+  const tempC = (Number(valueMilli || 0) / 1000).toFixed(1)
+  const inSafeBand = Number(valueMilli) >= 2000 && Number(valueMilli) <= 8000
+
   const inputCls =
-    'w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-sky-400'
-  const labelCls = 'block text-xs font-medium text-slate-400 mb-1'
+    'w-full px-3 py-2 rounded-lg bg-[#07090E] border border-[#1F293D] text-zinc-100 font-mono text-xs focus:outline-none focus:border-sky-400'
+  const labelCls = 'block text-[11px] font-medium text-zinc-400 mb-1'
 
   return (
-    <section className="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden">
-      <div className="px-5 py-4 border-b border-slate-800 bg-slate-900 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-base font-semibold text-slate-100">Groundtruth Feed Actions</h2>
-        <div className="flex flex-wrap gap-1.5">
+    <section className="bg-[#0E131D] border border-[#1F293D] rounded-2xl overflow-hidden">
+      <div className="px-5 py-4 border-b border-[#1F293D] flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-sm font-semibold text-white tracking-tight">Witness &amp; Sensor Studio</h2>
+        <div className="flex flex-wrap gap-1 bg-[#07090E] border border-[#1F293D] rounded-lg p-0.5">
           {[
-            { id: 'reading', label: 'Submit Reading', icon: Thermometer },
+            { id: 'reading', label: 'Reading', icon: Thermometer },
             { id: 'dispute', label: 'Dispute', icon: ShieldAlert },
-            { id: 'sensor', label: 'New Sensor', icon: PlusCircle },
-            { id: 'witness', label: 'Add Witness', icon: UserPlus },
+            { id: 'sensor', label: 'Sensor', icon: PlusCircle },
+            { id: 'witness', label: 'Witness', icon: UserPlus },
           ].map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
               onClick={() => setTab(id as Tab)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
-                tab === id
-                  ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
-                  : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
+                tab === id ? 'bg-[#1C2538] text-sky-300' : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              <Icon size={13} />
+              <Icon size={12} />
               {label}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="p-5 space-y-4">
+      <div className="p-5">
         {tab === 'reading' && (
           <form
-            className="space-y-3"
+            className="space-y-4"
             onSubmit={(e) => {
               e.preventDefault()
               void onExecute(REALM_PATHS.groundtruth, 'SubmitReading', [
@@ -83,52 +100,63 @@ export function GroundtruthActions({ latestHeight, disabled, onExecute }: Ground
               ])
             }}
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="p-3.5 rounded-xl bg-[#141B29] border border-[#1F293D] space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs text-zinc-400">Temperature Probe</span>
+                <span
+                  className={`font-mono text-sm font-bold ${
+                    inSafeBand ? 'text-emerald-400' : 'text-amber-400'
+                  }`}
+                >
+                  {tempC} °C ({valueMilli} mC)
+                </span>
+              </div>
+              <input
+                type="range"
+                min={-5000}
+                max={20000}
+                step={100}
+                value={Number(valueMilli) || 0}
+                onChange={(e) => setValueMilli(e.target.value)}
+                className="w-full accent-sky-400 cursor-pointer"
+              />
+              <div className="flex flex-wrap gap-2">
+                {TEMP_PRESETS.map((p) => (
+                  <button
+                    key={p.label}
+                    type="button"
+                    onClick={() => setValueMilli(String(p.milli))}
+                    className={`px-2.5 py-1 rounded-lg border text-[11px] font-medium transition-opacity hover:opacity-90 ${p.tone}`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className={labelCls}>Sensor ID</label>
                 <input className={inputCls} value={sensorID} onChange={(e) => setSensorID(e.target.value)} required />
               </div>
               <div>
                 <label className={labelCls}>
-                  Value (mC — e.g. 4200 = 4.2 °C)
+                  Block Height {latestHeight ? `(tip ${latestHeight})` : ''}
                 </label>
-                <input
-                  type="number"
-                  className={inputCls}
-                  value={valueMilli}
-                  onChange={(e) => setValueMilli(e.target.value)}
-                  required
-                />
-              </div>
-              <div>
-                <label className={labelCls}>
-                  Height {latestHeight ? `(tip: ${latestHeight})` : ''}
-                </label>
-                <input
-                  type="number"
-                  className={inputCls}
-                  value={height}
-                  onChange={(e) => setHeight(e.target.value)}
-                  required
-                />
+                <input type="number" className={inputCls} value={height} onChange={(e) => setHeight(e.target.value)} required />
               </div>
               <div>
                 <label className={labelCls}>Nonce</label>
-                <input
-                  type="number"
-                  className={inputCls}
-                  value={nonce}
-                  onChange={(e) => setNonce(e.target.value)}
-                  required
-                />
+                <input type="number" className={inputCls} value={nonce} onChange={(e) => setNonce(e.target.value)} required />
               </div>
             </div>
+
             <button
               type="submit"
               disabled={disabled}
-              className="w-full py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 disabled:opacity-50 text-slate-950 font-semibold text-sm transition-colors"
+              className="w-full py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 disabled:opacity-40 text-slate-950 font-semibold text-xs tracking-wide transition-colors"
             >
-              Submit Attested Reading
+              Sign &amp; Submit Attested Reading
             </button>
           </form>
         )}
@@ -145,8 +173,8 @@ export function GroundtruthActions({ latestHeight, disabled, onExecute }: Ground
               ])
             }}
           >
-            <p className="text-xs text-slate-400">
-              Coordinate-only anti-framing dispute: slashes equivocating witness stake and awards a 20% bounty.
+            <p className="text-xs text-zinc-400">
+              Coordinate-only anti-framing slash: takes zero value args and pays a 20% disputer bounty.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
@@ -177,9 +205,9 @@ export function GroundtruthActions({ latestHeight, disabled, onExecute }: Ground
             <button
               type="submit"
               disabled={disabled}
-              className="w-full py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-semibold text-sm transition-colors"
+              className="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-40 text-slate-950 font-semibold text-xs transition-colors"
             >
-              Dispute Equivocation (20% Bounty)
+              Slash Equivocating Witness (20% Bounty)
             </button>
           </form>
         )}
@@ -212,31 +240,19 @@ export function GroundtruthActions({ latestHeight, disabled, onExecute }: Ground
               </div>
               <div>
                 <label className={labelCls}>Min Interval (blocks)</label>
-                <input
-                  type="number"
-                  className={inputCls}
-                  value={minInterval}
-                  onChange={(e) => setMinInterval(e.target.value)}
-                  required
-                />
+                <input type="number" className={inputCls} value={minInterval} onChange={(e) => setMinInterval(e.target.value)} required />
               </div>
               <div>
-                <label className={labelCls}>Min Witnesses (quorum)</label>
-                <input
-                  type="number"
-                  className={inputCls}
-                  value={minWitnesses}
-                  onChange={(e) => setMinWitnesses(e.target.value)}
-                  required
-                />
+                <label className={labelCls}>Min Witnesses</label>
+                <input type="number" className={inputCls} value={minWitnesses} onChange={(e) => setMinWitnesses(e.target.value)} required />
               </div>
             </div>
             <button
               type="submit"
               disabled={disabled}
-              className="w-full py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold text-sm transition-colors"
+              className="w-full py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 disabled:opacity-40 text-slate-950 font-semibold text-xs transition-colors"
             >
-              Register Sensor
+              Register New Sensor
             </button>
           </form>
         )}
@@ -254,8 +270,8 @@ export function GroundtruthActions({ latestHeight, disabled, onExecute }: Ground
               )
             }}
           >
-            <p className="text-xs text-slate-400">
-              Owner-gated admission: bonds <code className="text-emerald-400">1,000,000 ugnot</code> (1 GNOT) per witness.
+            <p className="text-xs text-zinc-400">
+              Bonds <code className="font-mono text-emerald-400">1.0 GNOT</code> (`1000000 ugnot`) for an authorized witness address.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -276,9 +292,9 @@ export function GroundtruthActions({ latestHeight, disabled, onExecute }: Ground
             <button
               type="submit"
               disabled={disabled}
-              className="w-full py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold text-sm transition-colors"
+              className="w-full py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 disabled:opacity-40 text-slate-950 font-semibold text-xs transition-colors"
             >
-              Register &amp; Bond Witness (1 GNOT)
+              Bond Witness (1.0 GNOT)
             </button>
           </form>
         )}
