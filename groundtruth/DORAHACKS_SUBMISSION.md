@@ -108,4 +108,5 @@ Gno.land's deterministic execution, transparent package imports, and `gnoweb` Ma
 * **Data Provenance Note:** Live readings on `onyx-1` are simulated demo/test readings submitted via `gnokey` from separate witness accounts; physical ESP32/SHT31 hardware is post-hackathon.
 
 ### Team
-Built by **Kumail Raza** — Data & Analytics Engineer with 10+ years of experience in finance and statistics, Microsoft Certified Azure AI & Data Engineer.
+* **Kumail Raza** — Data & Analytics Engineer with 10+ years of experience in finance and statistics, Microsoft Certified Azure AI & Data Engineer.
+* **Marium Asif** — Instructional Designer and AI Engineer.
